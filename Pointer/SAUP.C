@@ -1,34 +1,44 @@
-/*******************************************
-Statement - Sum of array elements using pointers
-Programmer - Vineet Choudhary
-WWritten For - https://developerinsider.co
-********************************************/
-#include<stdio.h>
-#include<conio.h>
-void main() {
-	int numArray[10];
-	int i, sum = 0;
-	int *ptr;
+/*******************************************************
+ Statement - Find the sum of array elements with a pointer
+ Programmer - Vineet Choudhary
+ Written For - https://developerinsider.co
+ *******************************************************/
 
-	printf("\nEnter 10 elements : ");
-	
-	//Accept the 10 elements from the user in the array.
-	for (i = 0; i < 10; i++)
-	{
-		scanf("%d", &numArray[i]);
-	}
-	
-	//address of first element
-	ptr = numArray;
+#include <stdio.h>
+#include <conio.h>
 
-	//fetch the value from the location pointer by pointer variable.
-	for (i = 0; i < 10; i++) 
-	{
-		sum = sum + *ptr;
-		ptr++;
-	}
-   
-	printf("The sum of array elements : %d", sum);
-   
-	getch();
+#define SIZE 10
+
+int main(void)
+{
+    int number[SIZE];
+    int *p;
+    long sum = 0;
+    clrscr();
+
+    printf("Enter %d numbers: ", SIZE);
+
+    /* The name of an array is the address of its first element.
+       p++ moves the pointer to the next element. */
+    for (p = number; p < number + SIZE; p++)
+    {
+        scanf("%d", p);
+    }
+
+    for (p = number; p < number + SIZE; p++)
+    {
+        sum = sum + *p;
+    }
+
+    printf("Sum = %ld\n", sum);
+
+    getch();
+    return 0;
 }
+
+/*
+Output
+
+Enter 10 numbers: 1 2 3 4 5 6 7 8 9 10
+Sum = 55
+*/

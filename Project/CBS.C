@@ -1,222 +1,286 @@
-#include<stdio.h>
-#include<conio.h>
-#include<stdlib.h>
+/*******************************************************
+ Statement - Customer billing system
+ Programmer - Vineet Choudhary
+ Written For - https://developerinsider.co
+ *******************************************************/
 
-void input();
-void writefile();
-void search();
-void output();
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <conio.h>
 
-struct date
+#define DATA_FILE "CUSTOMER.DAT"
+
+/* Every customer is one record in the file. Customer 1 is the
+   first record, customer 2 the second one, and so on. */
+struct customer
 {
-	int month;
-	int day;
-	int year;
+    long number;
+    char name[40];
+    char phone[16];
+    double balance;
 };
 
-struct account 
-{
-	int number;
-	char name[100];
-	int acct_no;
-	float mobile_no;
-	char street[100];
-	char city[100];
-	char acct_type;
-	float oldbalance;
-	float newbalance;
-	float payment;
-	struct date lastpayment;
-}customer;
-int tl,sl,ts;
-void main()
-{
-	int i,n;
-	char ch;
-	clrscr();
-	textcolor(WHITE);
-	_setcursortype(_NOCURSOR);
-	printf("   CUSTOMER BILLING SYSTEM:\n\n");
-	printf("===============================\n\n");
-	printf("1:to add account on list\n");
-	printf("2:to search customer account\n");
-	printf("3:exit\n");
-	printf("\n================================\n");
-	do
-	{
-		printf("\nselect what do you want to do?");
-		ch=getche();
-	}while(ch<='0' || ch>'3');
-	switch(ch){
-	case '1':
-		clrscr();
-		printf("\nhow many customer accounts?");
-		scanf("%d",&n);
-		for(i=0;i<n;i++)
-		{
-			input();
-			if(customer.payment>0)
-				customer.acct_type=(customer.payment<0.1*customer.oldbalance)? 'O': 'D';
-			else
-				customer.acct_type=(customer.oldbalance>0)?'D' : 'C';
-			customer.newbalance=customer.oldbalance - customer.payment;
-			writefile();
-		}
-		main();
-		case '2':
-			clrscr();
-			printf("search by what?\n");
-			printf("\n1 --- search by customer number\n");
-			printf("2 --- search by customer name\n");
-			search();
-			ch=getche();
-			main();
-		case '3':
-			clrscr();
-			delay(700);
-			textcolor(RED);
-			gotoxy(20,12);
-			cprintf("\nProject by https://developerinsider.co");
-			delay(5000);
-			exit(1);
-	  }
- }
+void addCustomer(void);
+void changeBalance(int isPayment);
+void showCustomer(void);
+void listCustomers(void);
+void printCustomer(struct customer *c);
+long countCustomers(void);
+int loadCustomer(long number, struct customer *c);
+int saveCustomer(struct customer *c);
+void readText(char *question, char *text, int size);
+double readNumber(char *question);
 
-
-void input()
+int main(void)
 {
-	FILE *fp=fopen("bidur.dat","rb");
-	fseek (fp,0,SEEK_END);
-	tl=ftell(fp);
-	sl=sizeof(customer);
-	ts=tl/sl;
-	fseek(fp,(ts-1)*sl,SEEK_SET);
-	fread(&customer,sizeof(customer),1,fp);
-	printf("\ncustomer no:%d\n",++customer.number);
-	fclose(fp);
-	printf("\tAccount number:");
-	scanf("%d",&customer.acct_no);
-	printf("\tName:");
-	scanf("%s",customer.name);
-	printf("\tMobile no:");
-	scanf("%f",&customer.mobile_no);
-	printf("\tStreet:");
-	scanf("%s",customer.street);
-	printf("\tCity:");
-	scanf("%s",customer.city);
-	printf("\tPrevious balance:");
-	scanf("%f",&customer.oldbalance);
-	printf("\tCurrent payment:");
-	scanf("%f",&customer.payment);
-	printf("\tPayment date(mm/dd/yyyy):");
-	scanf("%d/%d/%d",&customer.lastpayment.month,&customer.lastpayment.day,&customer.lastpayment.year);
-	return;
+    int choice;
+
+    do
+    {
+        clrscr();
+        printf("CUSTOMER BILLING SYSTEM\n");
+        printf("-----------------------\n");
+        printf("1. Add a customer\n");
+        printf("2. Add a bill\n");
+        printf("3. Add a payment\n");
+        printf("4. Show a customer\n");
+        printf("5. List all customers\n");
+        printf("6. Exit\n\n");
+        choice = (int)readNumber("Your choice: ");
+        printf("\n");
+
+        switch (choice)
+        {
+            case 1:
+                addCustomer();
+                break;
+            case 2:
+                changeBalance(0);
+                break;
+            case 3:
+                changeBalance(1);
+                break;
+            case 4:
+                showCustomer();
+                break;
+            case 5:
+                listCustomers();
+                break;
+        }
+
+        if (choice != 6)
+        {
+            printf("\nPress a key to go back to the menu.");
+            getch();
+        }
+    } while (choice != 6);
+
+    return 0;
 }
 
-void writefile()
+void addCustomer(void)
 {
-	FILE *fp;
-	fp=fopen("bidur.dat","ab");
-	fwrite(&customer,sizeof(customer),1,fp);
-	fclose(fp);
-	return;
+    struct customer c;
+
+    c.number = countCustomers() + 1;
+    readText("Name : ", c.name, sizeof(c.name));
+    readText("Phone: ", c.phone, sizeof(c.phone));
+    c.balance = 0;
+
+    if (saveCustomer(&c))
+        printf("Saved as customer number %ld.\n", c.number);
+    else
+        printf("The customer could not be saved.\n");
 }
 
-void search()
+/* A bill raises the balance, a payment lowers it */
+void changeBalance(int isPayment)
 {
-	char ch;
-	char nam[100];
-	int n,i,m=1;
-	FILE *fp;
-	fp=fopen("bidur.dat","rb");
-	do
-	{
-		printf("\nenter your choice:");
-		ch=getche();
-	}while(ch!='1' && ch!='2');
-	switch(ch)
-	{
-		case '1':
-	    fseek(fp,0,SEEK_END);
-	    tl=ftell(fp);
-	    sl=sizeof(customer);
-	    ts=tl/sl;
-	    do
-		{
-			printf("\nchoose customer number:");
-			scanf("%d",&n);
-			if(n<=0 || n>ts)
-				printf("\nenter correct\n");
-			else
-			{
-			    fseek(fp,(n-1)*sl,SEEK_SET);
-			    fread(&customer,sl,1,fp);
-			    output();
-			}
-			printf("\n\nagain?(y/n)");
-			ch=getche();
-		}while(ch=='y');
-		fclose(fp);
-	    break;
-		case '2':
-	    fseek(fp,0,SEEK_END);
-		tl=ftell(fp);
-	    sl=sizeof(customer);
-	    ts=tl/sl;
-	    fseek(fp,(ts-1)*sl,SEEK_SET);
-	    fread(&customer,sizeof(customer),1,fp);
-	    n=customer.number;
-		do{
-			printf("\nenter the name:");
-			scanf("%s",nam);
-			fseek(fp,0,SEEK_SET);
-			for(i=1;i<=n;i++)
-			{
-			    fread(&customer,sizeof(customer),1,fp);
-			    if(strcmp(customer.name,nam)==0)
-			    {
-					output();
-					m=0;
-					break;
-				}
-			}
-			if(m!=0)
-			printf("\n\ndoesn't exist\n");
-			printf("\nanother?(y/n)");
-			ch=getche();
-		    }while(ch=='y');
-		    fclose(fp);
-		}
-	    return;
+    struct customer c;
+    double amount;
+
+    if (!loadCustomer((long)readNumber("Customer number: "), &c))
+    {
+        printf("There is no such customer.\n");
+        return;
+    }
+
+    amount = readNumber(isPayment ? "Payment: " : "Bill: ");
+    if (amount <= 0)
+    {
+        printf("Please enter an amount above 0.\n");
+        return;
+    }
+
+    c.balance = c.balance + (isPayment ? -amount : amount);
+    if (saveCustomer(&c))
+        printCustomer(&c);
+    else
+        printf("The change could not be saved.\n");
 }
-void output()
+
+void showCustomer(void)
 {
-	printf("\n\n\tCustomer no    :%d\n",customer.number);
-	printf("\tName 	        :%s\n",customer.name);
-	printf("\tMobile no          :%.f\n",customer.mobile_no);
-	printf("\tAccount number     :%d\n",customer.acct_no);
-	printf("\tStreet             :%s\n",customer.street);
-	printf("\tCity               :%s\n",customer.city);
-	printf("\tOld balance        :%.2f\n",customer.oldbalance);
-	printf("\tCurrent payment    :%.2f\n",customer.payment);
-	printf("\tNew balance        :%.2f\n",customer.newbalance);
-	printf("\tPayment date       :%d/%d/%d\n\n",customer.lastpayment.month,customer.lastpayment.day,customer.lastpayment.year);
-	printf("\tAccount status     :");
-	textcolor(128+RED);
-	switch(customer.acct_type)
-	{
-		case 'C':
-		cprintf("CURRENT\n\n");
-		break;
-		case 'O':
-		cprintf("OVERDUE\n\n");
-		break;
-		case 'D':
-		cprintf("DELINQUENT\n\n");
-		break;
-		default:
-		cprintf("ERROR\\n\n");
-		}
-		textcolor(WHITE);
-		return;
-	}
+    struct customer c;
+
+    if (loadCustomer((long)readNumber("Customer number: "), &c))
+        printCustomer(&c);
+    else
+        printf("There is no such customer.\n");
+}
+
+void listCustomers(void)
+{
+    struct customer c;
+    long number, count = countCustomers();
+
+    printf("%5s  %-20s%12s\n", "No.", "Name", "Balance");
+    for (number = 1; number <= count; number++)
+    {
+        if (loadCustomer(number, &c))
+            printf("%5ld  %-20.20s%12.2f\n",
+                   c.number, c.name, c.balance);
+    }
+}
+
+void printCustomer(struct customer *c)
+{
+    printf("\nCustomer %ld: %s\n", c->number, c->name);
+    printf("Phone  : %s\n", c->phone);
+    printf("Balance: %.2f ", c->balance);
+
+    if (c->balance > 0)
+        printf("(to pay)\n");
+    else if (c->balance < 0)
+        printf("(paid too much)\n");
+    else
+        printf("(all paid)\n");
+}
+
+/* The size of the file tells how many records it has */
+long countCustomers(void)
+{
+    FILE *file = fopen(DATA_FILE, "rb");
+    long bytes;
+
+    if (file == NULL)
+        return 0;
+    fseek(file, 0, SEEK_END);
+    bytes = ftell(file);
+    fclose(file);
+
+    return bytes / (long)sizeof(struct customer);
+}
+
+/* Jumps to the record and reads it. Returns 1 if it worked. */
+int loadCustomer(long number, struct customer *c)
+{
+    FILE *file;
+    int found;
+
+    if (number < 1 || number > countCustomers())
+        return 0;
+    file = fopen(DATA_FILE, "rb");
+    if (file == NULL)
+        return 0;
+    fseek(file, (number - 1) * (long)sizeof(*c), SEEK_SET);
+    found = fread(c, sizeof(*c), 1, file) == 1;
+    fclose(file);
+
+    return found;
+}
+
+/* "r+b" changes a file, "w+b" creates a new one */
+int saveCustomer(struct customer *c)
+{
+    FILE *file = fopen(DATA_FILE, "r+b");
+    int saved;
+
+    if (file == NULL)
+        file = fopen(DATA_FILE, "w+b");
+    if (file == NULL)
+        return 0;
+    fseek(file, (c->number - 1) * (long)sizeof(*c), SEEK_SET);
+    saved = fwrite(c, sizeof(*c), 1, file) == 1;
+    fclose(file);
+
+    return saved;
+}
+
+void readText(char *question, char *text, int size)
+{
+    printf("%s", question);
+    if (fgets(text, size, stdin) == NULL)
+        text[0] = '\0';
+    text[strcspn(text, "\n")] = '\0';
+}
+
+/* Reads a whole line, so that no Enter key is left over */
+double readNumber(char *question)
+{
+    char text[30];
+
+    readText(question, text, sizeof(text));
+    return atof(text);
+}
+
+/*
+Output
+
+Screen 1
+CUSTOMER BILLING SYSTEM
+-----------------------
+1. Add a customer
+2. Add a bill
+3. Add a payment
+4. Show a customer
+5. List all customers
+6. Exit
+
+Your choice: 1
+
+Name : Asha Verma
+Phone: 98765 43210
+Saved as customer number 1.
+
+Press a key to go back to the menu.
+
+Screen 2
+CUSTOMER BILLING SYSTEM
+-----------------------
+1. Add a customer
+2. Add a bill
+3. Add a payment
+4. Show a customer
+5. List all customers
+6. Exit
+
+Your choice: 2
+
+Customer number: 1
+Bill: 1500.50
+
+Customer 1: Asha Verma
+Phone  : 98765 43210
+Balance: 1500.50 (to pay)
+
+Press a key to go back to the menu.
+
+Screen 3
+CUSTOMER BILLING SYSTEM
+-----------------------
+1. Add a customer
+2. Add a bill
+3. Add a payment
+4. Show a customer
+5. List all customers
+6. Exit
+
+Your choice: 5
+
+  No.  Name                     Balance
+    1  Asha Verma               1500.50
+
+Press a key to go back to the menu.
+*/

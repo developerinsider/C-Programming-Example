@@ -1,42 +1,39 @@
-/**********************************************
- Statement - Drawing Line in Graphics Mode
+/*******************************************************
+ Statement - Draw lines in graphics mode
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
- **********************************************/
+ *******************************************************/
 
-#include<graphics.h>
-#include<stdio.h>
-#include<conio.h>
+#include <graphics.h>
+#include <stdio.h>
+#include <conio.h>
 
-void main(void) {
-    int gdriver = DETECT, gmode;
-    int x1 = 200, y1 = 200;
-    int x2 = 300, y2 = 300;
-    clrscr();
-    
-    initgraph(&gdriver, &gmode, "c:\\turboc3\\bgi");
-    line(x1, y1, x2, y2);
-    closegraph();
+int main(void)
+{
+    int driver = DETECT, mode;
+
+    initgraph(&driver, &mode, "C:\\TURBOC3\\BGI");
+    if (graphresult() != grOk)
+    {
+        printf("Graphics mode could not be started.\n");
+        getch();
+        return 1;
+    }
+
+    /* line(x1, y1, x2, y2)
+       x counts from the left, y counts from the top */
+    setcolor(YELLOW);
+    line(150, 120, 490, 360);
+
+    setcolor(LIGHTCYAN);
+    line(150, 360, 490, 120);
+
+    setcolor(WHITE);
+    outtextxy(115, 105, "(150, 120)");
+    outtextxy(465, 370, "(490, 360)");
+
+    /* Wait first, then leave graphics mode */
     getch();
+    closegraph();
+    return 0;
 }
-
-/*
- 
-Explanation of Code :
-
-1. int x1=200, y1=200;
-   int x2=300, y2=300;
-   We have declared above variables so that we can keep track of starting and ending point.
- 
-
-2. line(x1,y1,x2,y2);
-   We need to pass just 4 parameters to the line() function.
- 
-3. Line Function Draws Line From (x1,y1) to (x2,y2) .
-    Syntax : line(x1,y1,x2,y2);
-    ->Parameter	Explanation
-        x1	X Co-ordinate of First Point
-        y1	Y Co-ordinate of First Point
-        x2	X Co-ordinate of Second Point
-        y2	Y Co-ordinate of Second Point
-*/

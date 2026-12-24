@@ -1,19 +1,31 @@
-/*******************************************
-Statement - Addition of two number
-Programmer - Vineet Choudhary
-Written For - https://developerinsider.co
-********************************************/
+/*******************************************************
+ Statement - Add two numbers
+ Programmer - Vineet Choudhary
+ Written For - https://developerinsider.co
+ *******************************************************/
 
 #include <stdio.h>
 #include <conio.h>
 
-void main()
+int main(void)
 {
-	int a, b, c;
-	clrscr();
-	printf("Enter two numbers to add\n");
-	scanf("%d%d",&a,&b);
-	c = a + b;
-	printf("Sum of entered numbers = %d\n",c);
-	getch();
+    int first, second, sum;
+    clrscr();
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &first, &second);
+
+    sum = first + second;
+
+    printf("%d + %d = %d\n", first, second, sum);
+
+    getch();
+    return 0;
 }
+
+/*
+Output
+
+Enter two numbers: 2 3
+2 + 3 = 5
+*/

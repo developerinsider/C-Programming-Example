@@ -1,63 +1,78 @@
 /*******************************************************
- Statement - Check whether two strings are anagrams or not
+ Statement - Check whether two words or phrases are anagrams
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
  *******************************************************/
 
-/*
- What is anagrams?
- Two words are said to be anagrams of each other if the letters from one word can be rearranged to form the other word. From the above definition it is clear that two strings are anagrams if all characters in both strings occur same number of times. For example "abc" and "cab" are anagram strings, here every character 'a', 'b' and 'c' occur only one time in both strings
- */
-
 #include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+#include <conio.h>
 
-int check_anagram(char [], char []);
+int isAnagram(char first[], char second[]);
 
-void main()
+int main(void)
 {
-    char a[100], b[100];
-    int flag;
+    char first[100], second[100];
     clrscr();
-    
-    printf("Enter first string\n");
-    gets(a);
-    
-    printf("Enter second string\n");
-    gets(b);
-    
-    flag = check_anagram(a, b);
-    
-    if (flag == 1)
-        printf("\"%s\" and \"%s\" are anagrams.\n", a, b);
+
+    printf("Enter the first text : ");
+    fgets(first, sizeof(first), stdin);
+    first[strcspn(first, "\n")] = '\0';
+
+    printf("Enter the second text: ");
+    fgets(second, sizeof(second), stdin);
+    second[strcspn(second, "\n")] = '\0';
+
+    if (isAnagram(first, second))
+        printf("\"%s\" and \"%s\" are anagrams.\n", first, second);
     else
-        printf("\"%s\" and \"%s\" are not anagrams.\n", a, b);
-    
+        printf("\"%s\" and \"%s\" are not anagrams.\n",
+               first, second);
+
     getch();
+    return 0;
 }
 
-int check_anagram(char a[], char b[])
+/* Capital and small letters count as the same letter.
+   Spaces and other characters are ignored. */
+int isAnagram(char first[], char second[])
 {
-    int first[26] = {0}, second[26] = {0}, c = 0;
-    
-    while (a[c] != '\0')
+    int count[26] = {0};
+    int i;
+
+    /* The first text adds its letters ... */
+    for (i = 0; first[i] != '\0'; i++)
     {
-        first[a[c]-'a']++;
-        c++;
+        if (isalpha(first[i]))
+            count[tolower(first[i]) - 'a']++;
     }
-    
-    c = 0;
-    
-    while (b[c] != '\0')
+
+    /* ... and the second text takes them away again */
+    for (i = 0; second[i] != '\0'; i++)
     {
-        second[b[c]-'a']++;
-        c++;
+        if (isalpha(second[i]))
+            count[tolower(second[i]) - 'a']--;
     }
-    
-    for (c = 0; c < 26; c++)
+
+    for (i = 0; i < 26; i++)
     {
-        if (first[c] != second[c])
+        if (count[i] != 0)
             return 0;
     }
-    
     return 1;
 }
+
+/*
+Output
+
+Run 1
+Enter the first text : listen
+Enter the second text: silent
+"listen" and "silent" are anagrams.
+
+Run 2
+Enter the first text : Dormitory
+Enter the second text: Dirty room
+"Dormitory" and "Dirty room" are anagrams.
+*/

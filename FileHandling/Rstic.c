@@ -1,47 +1,52 @@
-/**********************************************************
- Statement - Illustrate as to how the data stored on the disk is read
+/*******************************************************
+ Statement - Read a text file and print it
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
- **********************************************************/
+ *******************************************************/
 
 #include <stdio.h>
-#include <stdlib.h>
 #include <conio.h>
 
-void main()
+int main(void)
 {
-    FILE *fptr;
-    char filename[15];
-    char ch;
+    FILE *file;
+    char name[80];
+    int c;
     clrscr();
-    
-    printf("Enter the filename to be opened\n");
-    gets(filename);
-    
-    fptr = fopen (filename, "r");  /*open for reading*/
-    
-    if (fptr == NULL)
+
+    printf("Enter the name of a text file: ");
+    scanf("%79s", name);
+
+    file = fopen(name, "r");
+    if (file == NULL)
     {
-        printf("Cannot open file\n");
-        exit(0);
+        printf("Cannot open %s\n", name);
+        getch();
+        return 1;
     }
-    
-    ch = fgetc(fptr);
-    
-    while (ch != EOF)
+
+    /* c is an int, because EOF (the end of the file)
+       is not a character */
+    while ((c = fgetc(file)) != EOF)
     {
-        printf ("%c", ch);
-        ch = fgetc(fptr);
+        putchar(c);
     }
-    
-    fclose(fptr);
+
+    fclose(file);
     getch();
-}   					/* End of main () */
-/*----------------------------------------------
- Output
- Enter the filename to be opened
- emp.rec
- Name    = Prabhu
- Age     = 25
- Salary  = 25000.00
- ------------------------------------------------*/
+    return 0;
+}
+
+/*
+Output
+
+Run 1
+Enter the name of a text file: EMP.TXT
+Name   : Asha
+Age    : 25
+Salary : 25000.00
+
+Run 2
+Enter the name of a text file: NOFILE.TXT
+Cannot open NOFILE.TXT
+*/

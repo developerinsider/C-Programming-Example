@@ -1,108 +1,70 @@
-/**********************************************************
- Statement - Get The 1
+/*******************************************************
+ Statement - Get to 1 with the squares of the digits
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
- **********************************************************/
+ *******************************************************/
 
-/*
- ----------------------------------------------------
- Problem:
- ----------------------------------------------------
- Katoch, a notorious boy, is always keen about getting number 1. Given a number, he squares
- every digit of the number and adds to the result. He repeats the process until he gets a 1
- digit number. Suppose he is given a number 82, he squares 8 & 2 individually and then add the
- result to make it 68. Then he continues with 68 and repeats the process until he gets a single
- digit number. If he gets 1, he jumps otherwise he doesn't. Given a number, decide whether he
- jumps or not.
- 
- Example for 82:
- ---------------
- 8^2 + 2^2 = 68
- 
- 6^2 + 8^2 = 100
- 
- 1^2 + 0^2 + 0^2 = 1
- 
- Katoch jumps
- 
- INPUT:
- ------
- T (number of test cases) followed by T cases. 0 < T (test cases) < 1000 N (Number) < 10^9 Time limit: 5 sec
- 
- OUTPUT:
- -------
- Case #'case_no':YES //if he jumps
- 
- Case #'case_no':NO //if he does not jump
- 
- ----------------------------------------------------------
- Sample Test case:
- ----------------------------------------------------------
- 
- Input:
- ------
- 3
- 82
- 1
- 67
- 
- Output:
- -------
- Case #1:YES
- Case #2:YES
- Case #3:NO
- 
- */
+/* Replace a number by the sum of the squares of its digits.
+   Repeat this until only one digit is left.
+   Print YES if this digit is 1, otherwise print NO.
 
-
-/*-------------------------------------------------------
- Solution - Try yourself first :P
- ---------------------------------------------------------*/
+   82 -> 64 + 4 = 68 -> 36 + 64 = 100 -> 1 + 0 + 0 = 1 -> YES
+   67 -> 85 -> 89 -> 145 -> 42 -> 20 -> 4 -> NO */
 
 #include <stdio.h>
-#include <math.h>
-#include <string.h>
 #include <conio.h>
 
-static int counter=0;
-static void calcSum(int num, int tc)
+long squareSum(long number);
+
+int main(void)
 {
-    if (num == 1)
+    int cases, i;
+    long number;
+    clrscr();
+
+    printf("How many numbers? ");
+    scanf("%d", &cases);
+
+    for (i = 1; i <= cases; i++)
     {
-        printf("Case #%d:YES\n", tc);
-    }
-    else
-    {
-        counter++;
-        if (counter >= 20)
-            printf("Case #%d:NO\n", tc);
-        else
+        printf("Number %d: ", i);
+        scanf("%ld", &number);
+
+        while (number > 9)
         {
-            int tempSum=0;
-            while (num > 0)
-            {
-                tempSum += pow((num % 10),2);
-                num = num / 10;
-            }
-            calcSum(tempSum, tc);
+            number = squareSum(number);
         }
+
+        printf("%s\n", number == 1 ? "YES" : "NO");
     }
+
+    getch();
+    return 0;
 }
 
-void main()
+long squareSum(long number)
 {
-    int tc;
-    clrscr();
-    scanf("%d",&tc);
-    if (tc >= 1 && tc <= 1000)
+    long sum = 0;
+    int digit;
+
+    while (number > 0)
     {
-        for (int i = 0; i < tc; i++)
-        {
-            counter = 0;
-            int num;
-            scanf("%d",&num);
-            calcSum(num, i+1);
-        }
+        digit = (int)(number % 10);
+        sum = sum + digit * digit;
+        number = number / 10;
     }
-    getch();
+
+    return sum;
 }
+
+/*
+Output
+
+How many numbers? 3
+Number 1: 82
+YES
+Number 2: 1
+YES
+Number 3: 67
+NO
+*/

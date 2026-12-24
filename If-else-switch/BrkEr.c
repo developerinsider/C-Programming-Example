@@ -1,39 +1,41 @@
 /*******************************************************
- Statement - Switch case (Resolve Error)
+ Statement - Find the error in a switch statement
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
  *******************************************************/
- 
- /**
- This program contains some error due to current output of this program is
- Two
- Three
 
- Which is wrong. Correct output is
- Two
- 
- So, find out the error. 
- **/
+/* This program prints
+       Two
+       Three
+   but it should print only
+       Two
+   Find the error. The solution is in BRKFIX.C. */
 
 #include <stdio.h>
 #include <conio.h>
 
-void main()
+int main(void)
 {
-    int x = 2;
+    int number = 2;
     clrscr();
-    
-    switch(x) {
+
+    switch (number)
+    {
+        case 1:
+            printf("One\n");
         case 2:
             printf("Two\n");
         case 3:
             printf("Three\n");
     }
-    
+
     getch();
+    return 0;
 }
 
-/*Correct Output
- ----------------
- Two
- */
+/*
+Output
+
+Two
+Three
+*/

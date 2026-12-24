@@ -1,36 +1,52 @@
-/**********************************************
- Statement - Static Countdown
+/*******************************************************
+ Statement - Show a countdown in graphics mode
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
- **********************************************/
+ *******************************************************/
+
 #include <graphics.h>
-#include <dos.h>
+#include <stdio.h>
 #include <conio.h>
- 
-int main()
+#include <dos.h>
+
+int main(void)
 {
-   int gd = DETECT, gm, i;
-   char a[5];
+    int driver = DETECT, mode;
+    int second, middleX, middleY;
+    char text[4];
 
-   initgraph( &gd, &gm, "C:\\TURBOC3\\BGI");
+    initgraph(&driver, &mode, "C:\\TURBOC3\\BGI");
+    if (graphresult() != grOk)
+    {
+        printf("Graphics mode could not be started.\n");
+        getch();
+        return 1;
+    }
 
-   settextjustify( CENTER_TEXT, CENTER_TEXT );
-   settextstyle(DEFAULT_FONT,HORIZ_DIR,50);
-   setcolor(RED);
-   for (i = 30; i >=0; i--)
-   {
-      sprintf(a,"%d",i);
-      outtextxy(getmaxx()/2, getmaxy()/2, a);
-      delay(1000);
+    middleX = getmaxx() / 2;
+    middleY = getmaxy() / 2;
+    settextjustify(CENTER_TEXT, CENTER_TEXT);
 
-      if ( i == 0 )
-	 break;
-      cleardevice();
-   }
-   cleardevice();
-   settextstyle(SANS_SERIF_FONT,HORIZ_DIR,2);
-   outtextxy(300,300,"Project by https://developerinsider.co");
-   delay(5000);
-   closegraph();
-   return 0;
+    /* 10 is the largest size of the default font */
+    settextstyle(DEFAULT_FONT, HORIZ_DIR, 10);
+    setcolor(LIGHTRED);
+
+    for (second = 10; second > 0; second--)
+    {
+        /* outtextxy prints only text, so make a text first */
+        sprintf(text, "%d", second);
+
+        cleardevice();
+        outtextxy(middleX, middleY, text);
+        delay(1000);
+    }
+
+    cleardevice();
+    settextstyle(DEFAULT_FONT, HORIZ_DIR, 4);
+    setcolor(WHITE);
+    outtextxy(middleX, middleY, "Time is up!");
+
+    getch();
+    closegraph();
+    return 0;
 }

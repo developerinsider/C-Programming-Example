@@ -1,69 +1,66 @@
-/**********************************************************************************
- Statement - Find the value of sin(x) using the series up to the given accuracy
- (without using user defined function). Also print sin(x) using library function.
+/*******************************************************
+ Statement - Find sin(x) with a series and a given accuracy,
+             without the library function sin()
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
- **********************************************************************************/
+ *******************************************************/
 
 #include <stdio.h>
 #include <conio.h>
 #include <math.h>
-#include <stdlib.h>
 
-void main()
+#define PI 3.14159265358979
+
+int main(void)
 {
-    int n, x1;
-    float  acc, term, den, x, sinx=0, sinval;
-    
+    double degrees, accuracy, x, term, sum;
+    int n = 1;
     clrscr();
-    
-    printf("Enter the value of x (in degrees)\n");
-    scanf("%f",&x);
-    
-    x1 = x;
-    
-    /* Converting degrees to radians*/
-    
-    x = x*(3.142/180.0);
-    sinval = sin(x);
-    
-    printf("Enter the accuary for the result\n");
-    scanf("%f", &acc);
-    
-    term = x;
-    sinx = term;
-    n = 1;
-    
-    do
-    {
-        den = 2*n*(2*n+1);
-        term = -term * x * x / den;
-        sinx = sinx + term;
-        n = n + 1;
-        
-    } while(acc <= fabs(sinval - sinx));
-    
-    printf("Sum of the sine series         = %f\n", sinx);
-    printf("Using Library function sin(%d) = %f\n", x1,sin(x));
-    
-    getch();
-    
-}         /*End of main() */
 
-/*------------------------------
- Output
- Enter the value of x (in degrees)
- 30
- Enter the accuary for the result
- 0.000001
- Sum of the sine series         = 0.500059
- Using Library function sin(30) = 0.500059
- 
- RUN 2
- Enter the value of x (in degrees)
- 45
- Enter the accuary for the result
- 0.0001
- Sum of the sine series         = 0.707215
- Using Library function sin(45) = 0.707179
- ---------------------------------------------*/
+    printf("Enter x in degrees: ");
+    scanf("%lf", &degrees);
+
+    printf("Enter the accuracy, for example 0.0001: ");
+    scanf("%lf", &accuracy);
+
+    if (accuracy <= 0)
+    {
+        printf("The accuracy must be greater than 0.\n");
+        getch();
+        return 0;
+    }
+
+    /* A full turn does not change sin(x), and the series
+       is exact only for small angles */
+    while (degrees > 180)
+        degrees = degrees - 360;
+    while (degrees < -180)
+        degrees = degrees + 360;
+
+    x = degrees * PI / 180;
+
+    /* sin(x) = x - x^3/3! + x^5/5! - x^7/7! + ... */
+    term = x;
+    sum = x;
+    while (term > accuracy || term < -accuracy)
+    {
+        term = -term * x * x / ((2.0 * n) * (2.0 * n + 1));
+        sum = sum + term;
+        n++;
+    }
+
+    printf("Sum of the series: %f (%d terms)\n", sum, n);
+    printf("Library function : %f\n", sin(x));
+
+    getch();
+    return 0;
+}
+
+/*
+Output
+
+Enter x in degrees: 30
+Enter the accuracy, for example 0.0001: 0.0001
+Sum of the series: 0.500000 (4 terms)
+Library function : 0.500000
+*/

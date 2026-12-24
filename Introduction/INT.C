@@ -1,18 +1,29 @@
-/*******************************************
-Statement - Print Integer
-Programmer - Vineet Choudhary
-Written For - https://developerinsider.co
-********************************************/
+/*******************************************************
+ Statement - Print the value of an integer
+ Programmer - Vineet Choudhary
+ Written For - https://developerinsider.co
+ *******************************************************/
 
 #include <stdio.h>
 #include <conio.h>
 
-void main()
+int main(void)
 {
-	int a;
-	clrscr();
-	printf("Enter an integer\n");
-	scanf("%d", &a);
-	printf("Integer that you have entered is %d\n", a);
-	getch();
+    int number;
+    clrscr();
+
+    printf("Enter an integer: ");
+    scanf("%d", &number);
+
+    printf("You entered %d\n", number);
+
+    getch();
+    return 0;
 }
+
+/*
+Output
+
+Enter an integer: 25
+You entered 25
+*/

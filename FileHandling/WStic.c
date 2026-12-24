@@ -1,37 +1,63 @@
-/**********************************************************
- Statement - Write static data in file and read from file
+/*******************************************************
+ Statement - Write a structure to a file and read it back
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
- **********************************************************/
+ *******************************************************/
 
+#include <stdio.h>
+#include <conio.h>
 
-#include<stdio.h>
-#include<conio.h>
-
-struct Student {
+struct student
+{
     int roll;
     char name[12];
     int percent;
-} s1 = { 96, "VINEET", 76 };
+};
 
-void main() {
-    FILE *fp;
-    struct Student s2;
+int main(void)
+{
+    struct student written = {96, "Vineet", 76};
+    struct student loaded;
+    FILE *file;
     clrscr();
-    
-    //Write details of s1 to file
-    fp = fopen("ip.txt", "w");
-    fwrite(&s1, sizeof(s1), 1, fp);
-    fclose(fp);
-    
-    //Read saved details from file
-    fp = fopen("ip.txt", "r");
-    fread(&s2, sizeof(s2), 1, fp);
-    fclose(fp);
-    
-    printf("\nRoll : %d", s2.roll);
-    printf("\nName : %s", s2.name);
-    printf("\nPercent : %d", s2.percent);
-    
+
+    /* "wb" is write binary: the bytes are stored unchanged */
+    file = fopen("STUDENT.DAT", "wb");
+    if (file == NULL)
+    {
+        printf("Cannot create STUDENT.DAT\n");
+        getch();
+        return 1;
+    }
+    fwrite(&written, sizeof(written), 1, file);
+    fclose(file);
+
+    /* "rb" is read binary */
+    file = fopen("STUDENT.DAT", "rb");
+    if (file == NULL)
+    {
+        printf("Cannot open STUDENT.DAT\n");
+        getch();
+        return 1;
+    }
+
+    /* fread returns how many structures it could read */
+    if (fread(&loaded, sizeof(loaded), 1, file) == 1)
+    {
+        printf("Roll   : %d\n", loaded.roll);
+        printf("Name   : %s\n", loaded.name);
+        printf("Percent: %d\n", loaded.percent);
+    }
+    fclose(file);
+
     getch();
+    return 0;
 }
+
+/*
+Output
+
+Roll   : 96
+Name   : Vineet
+Percent: 76
+*/

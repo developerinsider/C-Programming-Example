@@ -1,54 +1,59 @@
 /*******************************************************
- Statement - Cyclically permute the elements of an array
+ Statement - Rotate an array by one place to the left
+             (cyclic permutation)
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
  *******************************************************/
-/* Cyclically permute the elements of an array A. i.e. the content of A1 become that of A2.
- And A2 contains that of A3 & so on as An contains A1 */
 
 #include <stdio.h>
 #include <conio.h>
 
-void main ()
-{
-    int i,n,number[30];
-    clrscr();
-    
-    printf("Enter the value of the n = ");
-    scanf ("%d", &n);
-    printf ("Enter the numbers\n");
-    for (i=0; i<n; ++i)
-    {
-        scanf ("%d", &number[i]);
-    }
-    number[n] = number[0];
-    
-    for (i=0; i<n; ++i)
-    {
-        number[i] = number[i+1];
-    }
-    printf ("Cyclically permted numbers are given below \n");
-    for (i=0; i<n; ++i)
-    {
-        printf ("%d\n", number[i]);
-    }
-    
-    getch();
-}
-/*-------------------------------------
- Output
- Enter the value of the n = 5
- Enter the numbers
- 10
- 30
- 20
- 45
- 18
- Cyclically permted numbers are given below
- 30
- 20
- 45
- 18
- 10
- ---------------------------------------------------*/
+#define MAX 30
 
+int main(void)
+{
+    int number[MAX];
+    int n, i, first;
+    clrscr();
+
+    printf("How many numbers (1 to %d)? ", MAX);
+    scanf("%d", &n);
+    if (n < 1 || n > MAX)
+    {
+        printf("Please enter 1 to %d.\n", MAX);
+        getch();
+        return 0;
+    }
+
+    printf("Enter %d numbers: ", n);
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &number[i]);
+    }
+
+    /* Remember the first element, move all others one place
+       to the left, and put the first one at the end */
+    first = number[0];
+    for (i = 0; i < n - 1; i++)
+    {
+        number[i] = number[i + 1];
+    }
+    number[n - 1] = first;
+
+    printf("After the rotation: ");
+    for (i = 0; i < n; i++)
+    {
+        printf("%d ", number[i]);
+    }
+
+    getch();
+    return 0;
+}
+
+/*
+Output
+
+How many numbers (1 to 30)? 5
+Enter 5 numbers: 10 30 20 45 18
+After the rotation: 30 20 45 18 10
+*/

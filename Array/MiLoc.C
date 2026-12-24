@@ -1,35 +1,58 @@
 /*******************************************************
-Statement - Minimum element locationin array 
-Programmer - Vineet Choudhary
-Written For - https://developerinsider.co 
-*******************************************************/
+ Statement - Find the smallest element of an array
+             and its position
+ Programmer - Vineet Choudhary
+ Written For - https://developerinsider.co
+ *******************************************************/
+
 #include <stdio.h>
 #include <conio.h>
 
-void main() 
+#define MAX 100
+
+int main(void)
 {
-    int array[100], minimum, size, c, location = 1;
+    int number[MAX];
+    int n, i, position = 0;
     clrscr();
- 
-    printf("Enter the number of elements in array\n");
-    scanf("%d",&size);
- 
-    printf("Enter %d integers\n", size);
- 
-    for ( c = 0 ; c < size ; c++ )
-        scanf("%d", &array[c]);
- 
-    minimum = array[0];
- 
-    for ( c = 1 ; c < size ; c++ ) 
+
+    printf("How many numbers (1 to %d)? ", MAX);
+    scanf("%d", &n);
+    if (n < 1 || n > MAX)
     {
-        if ( array[c] < minimum ) 
+        printf("Please enter 1 to %d.\n", MAX);
+        getch();
+        return 0;
+    }
+
+    printf("Enter %d numbers: ", n);
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &number[i]);
+    }
+
+    /* Remember where the smallest number so far is */
+    for (i = 1; i < n; i++)
+    {
+        if (number[i] < number[position])
         {
-           minimum = array[c];
-           location = c+1;
+            position = i;
         }
-    } 
- 
-    printf("Minimum element is present at location %d and it's value is %d.\n", location, minimum);
+    }
+
+    printf("The smallest number is %d.\n", number[position]);
+    printf("It is number %d in the list, ", position + 1);
+    printf("at index %d.\n", position);
+
     getch();
+    return 0;
 }
+
+/*
+Output
+
+How many numbers (1 to 100)? 5
+Enter 5 numbers: 7 3 9 2 8
+The smallest number is 2.
+It is number 4 in the list, at index 3.
+*/

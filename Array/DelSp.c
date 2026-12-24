@@ -1,5 +1,5 @@
 /*******************************************************
- Statement - Delete the specified integer from the list.
+ Statement - Delete a number from a list
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
  *******************************************************/
@@ -7,101 +7,73 @@
 #include <stdio.h>
 #include <conio.h>
 
-void main()
+#define MAX 20
+
+int main(void)
 {
-   	int  vectx[10];
-    int  i=0, n=0, pos=0, element=0, found = 0;
+    int number[MAX];
+    int size, i, value, kept = 0;
     clrscr();
-    
-    printf("Enter how many elements\n");
-   	scanf("%d", &n);
-    
-    printf("Enter the elements\n");
-  	 for(i=0; i<n; i++)
-     {
-         scanf("%d", &vectx[i]);
-     }
-    
-   	printf("Input array elements are\n");
-    for(i=0; i<n; i++)
+
+    printf("How many numbers (1 to %d)? ", MAX);
+    scanf("%d", &size);
+    if (size < 1 || size > MAX)
     {
-        printf("%d\n", vectx[i]);
+        printf("Please enter 1 to %d.\n", MAX);
+        getch();
+        return 0;
     }
-    
-    printf("Enter the element to be deleted\n");
-   	scanf("%d",&element);
-    
-    for(i=0; i<n; i++)
-   	{
-        if ( vectx[i] == element)
-        {
-            found = 1;
-            pos = i;
-            break;
-        }
-    }
-    
-    if (found == 1)
+
+    printf("Enter %d numbers: ", size);
+    for (i = 0; i < size; i++)
     {
-        for(i=pos; i< n-1; i++)
+        scanf("%d", &number[i]);
+    }
+
+    printf("Which number should be deleted? ");
+    scanf("%d", &value);
+
+    /* Copy every number that stays to the next free place */
+    for (i = 0; i < size; i++)
+    {
+        if (number[i] != value)
         {
-            vectx[i] = vectx[i+1];
+            number[kept] = number[i];
+            kept++;
         }
-        
-        printf("The resultant vector is \n");
-        for(i=0; i<n-1; i++)
-        {
-            printf("%d\n",vectx[i]);
-        }
+    }
+
+    if (kept == size)
+    {
+        printf("%d is not in the list.\n", value);
     }
     else
     {
-        printf("Element %d is not found in the vector\n", element);
+        printf("Deleted: %d\n", size - kept);
+        printf("The list is now: ");
+        for (i = 0; i < kept; i++)
+        {
+            printf("%d ", number[i]);
+        }
     }
-    getch();
-    
-}         /* End of main() */
 
-/*---------------------------------------------------
- Output
- 
- Run 1
- Enter how many elements
- 5
- Enter the elements
- 30
- 10
- 50
- 20
- 40
- Input array elements are
- 30
- 10
- 50
- 20
- 40
- Enter the element to be deleted
- 35
- Element 35 is not found in the vector
- 
- Run 2
- Enter how many elements
- 4
- Enter the elements
- 23
- 10
- 55
- 81
- Input array elements are
- 23
- 10
- 55
- 81
- Enter the element to be deleted
- 55
- The resultant vector is
- 23
- 10
- 81
- 
- --------------------------------------------------------*/
+    getch();
+    return 0;
+}
+
+/*
+Output
+
+Run 1
+How many numbers (1 to 20)? 5
+Enter 5 numbers: 23 10 55 81 55
+Which number should be deleted? 55
+Deleted: 2
+The list is now: 23 10 81
+
+Run 2
+How many numbers (1 to 20)? 3
+Enter 3 numbers: 1 2 3
+Which number should be deleted? 9
+9 is not in the list.
+*/

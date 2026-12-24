@@ -1,42 +1,53 @@
 /*******************************************************
- Statement - Find a frequenct of character in string
+ Statement - Find the frequency of each letter in a text
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
  *******************************************************/
 
 #include <stdio.h>
-#include <string.h>
+#include <ctype.h>
 #include <conio.h>
 
-void find_frequency(char [], int []);
-
-void main()
+int main(void)
 {
-    char string[100];
-    int c, count[26] = {0};
+    char text[100];
+    int count[26] = {0};
+    int i;
     clrscr();
-    
-    printf("Input a string\n");
-    gets(string);
-    
-    find_frequency(string, count);
-    
-    printf("Character Count\n");
-    
-    for (c = 0 ; c < 26 ; c++)
+
+    printf("Enter a text: ");
+    fgets(text, sizeof(text), stdin);
+
+    for (i = 0; text[i] != '\0'; i++)
     {
-        printf("%c \t  %d\n", c + 'a', count[c]);
+        /* 'a' - 'a' is 0, 'b' - 'a' is 1, and so on */
+        if (isalpha(text[i]))
+        {
+            count[tolower(text[i]) - 'a']++;
+        }
     }
-    
+
+    for (i = 0; i < 26; i++)
+    {
+        if (count[i] > 0)
+        {
+            printf("%c = %d\n", 'a' + i, count[i]);
+        }
+    }
+
     getch();
+    return 0;
 }
 
-void find_frequency(char s[], int count[]) {
-    int c = 0;
-    
-    while (s[c] != '\0') {
-        if (s[c] >= 'a' && s[c] <= 'z' )
-            count[s[c]-'a']++;
-        c++;
-    }
-}
+/*
+Output
+
+Enter a text: Hello World
+d = 1
+e = 1
+h = 1
+l = 3
+o = 2
+r = 1
+w = 1
+*/

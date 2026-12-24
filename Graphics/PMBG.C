@@ -1,196 +1,116 @@
-/**********************************************
- Statement - Press Me Button Game	
+/*******************************************************
+ Statement - Game: a button that runs away from the mouse
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
- **********************************************/
- 
+ *******************************************************/
+
+#include <graphics.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include <conio.h>
 #include <dos.h>
-#include <graphics.h>
-#include <stdlib.h>
- 
-union REGS i, o;
-int left = 265, top = 250;
- 
-void initialize_graphics_mode()
+
+#define WIDTH 100
+#define HEIGHT 30
+
+int startMouse(void);
+void showMouse(int visible);
+void readMouse(int *x, int *y);
+int isNear(int x, int y, int left, int top);
+void drawButton(int left, int top, int color);
+
+int main(void)
 {
-  int gd = DETECT, gm, error;
- 
-  initgraph(&gd,&gm,"C:\\TURBOC3\\BGI");
- 
-  error = graphresult();
- 
-  if (error != grOk)
-  {
-    perror("Error ");
-    printf("Press any key to exit...\n");
+    int driver = DETECT, mode;
+    int x, y, left = 100, top = 150, escapes = 0;
+    char text[30];
+
+    initgraph(&driver, &mode, "C:\\TURBOC3\\BGI");
+    if (graphresult() != grOk || !startMouse())
+    {
+        printf("This game needs graphics mode and a mouse.\n");
+        getch();
+        return 1;
+    }
+    randomize();
+
+    outtextxy(20, 20, "Try to press the button. Any key ends it.");
+    drawButton(left, top, CYAN);
+    showMouse(1);
+
+    while (!kbhit())
+    {
+        readMouse(&x, &y);
+        if (!isNear(x, y, left, top))
+            continue;
+
+        /* Hide the pointer while we draw, or it leaves marks */
+        showMouse(0);
+        drawButton(left, top, BLACK);
+
+        /* Jump to a place that is not under the pointer */
+        do
+        {
+            left = random(getmaxx() - WIDTH);
+            top = 60 + random(getmaxy() - HEIGHT - 60);
+        } while (isNear(x, y, left, top));
+
+        drawButton(left, top, CYAN);
+        escapes++;
+        sprintf(text, "Escapes: %d", escapes);
+        setfillstyle(SOLID_FILL, BLACK);
+        bar(500, 20, 639, 30);
+        outtextxy(500, 20, text);
+        showMouse(1);
+    }
+
     getch();
-    exit(EXIT_FAILURE);
-  }
-}
- 
-void showmouseptr()
-{
-  i.x.ax = 1;
-  int86(0x33,&i,&o);
-}
- 
-void hidemouseptr()
-{
-  i.x.ax = 2;
-  int86(0x33,&i,&o);
-}
- 
-void getmousepos(int *x,int *y)
-{
-  i.x.ax = 3;
-  int86(0x33,&i,&o);
- 
-  *x = o.x.cx;
-  *y = o.x.dx;
-}
- 
-void draw_bar()
-{
-  hidemouseptr();
-  setfillstyle(SOLID_FILL,CYAN);
-  bar(190,180,450,350);
-  showmouseptr();
-}
- 
-void draw_button(int x, int y)
-{
-  hidemouseptr();
-  setfillstyle(SOLID_FILL,MAGENTA);
-  bar(x,y,x+100,y+30);
-  moveto(x+5,y);
-  setcolor(YELLOW);
-  outtext("Press me");
-  showmouseptr();
-}
- 
-void draw()
-{
-  settextstyle(SANS_SERIF_FONT,HORIZ_DIR,2);
-  outtextxy(100,451,"Project by https://developerinsider.co");
-  setcolor(BLUE);
-  rectangle(0,0,639,450);
-  setcolor(RED);
-  outtextxy(160,25,"Try to press the \"Press me\" button");
-  outtextxy(210,50,"Press escape key to exit");
-  setfillstyle(XHATCH_FILL,GREEN);
-  setcolor(BLUE);
-  bar(1,1,75,449);
-  bar(565,1,638,449);
-  showmouseptr();
-  draw_bar();
-  draw_button(left,top);
-}
- 
-void initialize()
-{
-  initialize_graphics_mode();
- 
-  if( !initmouse() )
-  {
     closegraph();
-    printf("Unable to initialize the mouse");
-    printf("Press any key to exit...\n");
-    getch();
-    exit(EXIT_SUCCESS);
-  }
- 
-  draw();
+    return 0;
 }
- 
-int initmouse()
+
+/* Interrupt 33h talks to the mouse. Function 0 starts it. */
+int startMouse(void)
 {
-  i.x.ax = 0;
-  int86(0x33,&i,&o);
-  return ( o.x.ax );
+    union REGS in, out;
+
+    in.x.ax = 0;
+    int86(0x33, &in, &out);
+    return out.x.ax != 0;
 }
- 
-void get_input()
+
+/* Function 1 shows the pointer, function 2 hides it */
+void showMouse(int visible)
 {
-  int x, y;
- 
-  while(1)
-  {
-    getmousepos(&x,&y);
- 
-    /* mouse pointer in left of button */
- 
-    if( x >= (left-3) && y >= (top-3) && y <= (top+30+3) && x < left )
-    {
-      draw_bar();
-      left = left + 4;
- 
-      if (left > 350)
-        left = 190;
- 
-      draw_button(left,top);
-    }
- 
-    /* mouse pointer in right of button */
- 
-    else if (x<=(left+100+3)&&y>=(top-3)&&y<=(top+30+3)&&x>(left+100))
-    {
-      draw_bar();
-      left = left - 4;
- 
-      if (left < 190)
-        left = 350;
- 
-      draw_button(left,top);
-    }
- 
-    /* mouse pointer above button */
- 
-    else if(x>(left-3) && y>=(top-3) && y<(top) && x<= (left+100+3))
-    {
-      draw_bar();
-      top = top + 4;
- 
-      if (top > 320)
-        top = 180;
- 
-      draw_button(left,top);
-    }
- 
-    /* mouse pointer below button */
- 
-    else if (x>(left-3)&&y>(top+30)&&y<=(top+30+3)&&x<=(left+100+3))
-    {
-      draw_bar();
-      top = top - 4;
- 
-      if (top < 180)
-        top = 320;
- 
-      draw_button(left,top);
-    }
- 
-    if (kbhit())
-    {
-      if (getkey() == 1)
-        exit(EXIT_SUCCESS);
-    }
-  }
+    union REGS in, out;
+
+    in.x.ax = visible ? 1 : 2;
+    int86(0x33, &in, &out);
 }
- 
-int getkey()
+
+/* Function 3 returns the position in CX and DX */
+void readMouse(int *x, int *y)
 {
-  i.h.ah = 0;
-  int86(22,&i,&o);
- 
-  return( o.h.ah );
+    union REGS in, out;
+
+    in.x.ax = 3;
+    int86(0x33, &in, &out);
+    *x = out.x.cx;
+    *y = out.x.dx;
 }
- 
-main()
+
+int isNear(int x, int y, int left, int top)
 {
-  initialize();
- 
-  get_input();
-  return 0;
+    return x > left - 10 && x < left + WIDTH + 10
+        && y > top - 10 && y < top + HEIGHT + 10;
+}
+
+void drawButton(int left, int top, int color)
+{
+    setfillstyle(SOLID_FILL, color);
+    bar(left, top, left + WIDTH, top + HEIGHT);
+    setcolor(BLACK);
+    outtextxy(left + 18, top + 11, "Press me");
+    setcolor(WHITE);
 }

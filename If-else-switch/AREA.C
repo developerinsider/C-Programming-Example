@@ -1,90 +1,81 @@
-/*********************************************************************************
- Statement - Find the ares of different geometrical figures such as circle, square, rectangle
+/*******************************************************
+ Statement - Find the area of a circle, rectangle,
+             triangle or square
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
- *********************************************************************************/
+ *******************************************************/
 
 #include <stdio.h>
 #include <conio.h>
 
-void main()
+#define PI 3.14159
+
+int main(void)
 {
-	int    fig_code;
-	float  side,base,length,bredth,height,area,radius;
-	clrscr();
+    int figure;
+    float side, base, length, width, height, radius;
+    clrscr();
 
-	printf("-------------------------\n");
-	printf(" 1 --> Circle\n");
-	printf(" 2 --> Rectangle\n");
-	printf(" 3 --> Triangle\n");
-	printf(" 4 --> Square\n");
-	printf("-------------------------\n");
+    printf("1. Circle\n");
+    printf("2. Rectangle\n");
+    printf("3. Triangle\n");
+    printf("4. Square\n");
+    printf("Choose a figure (1 to 4): ");
+    scanf("%d", &figure);
 
-	printf("Enter the Figure code\n");
-	scanf("%d",&fig_code);
+    switch (figure)
+    {
+        case 1:
+            printf("Enter the radius: ");
+            scanf("%f", &radius);
+            printf("Area = %.2f\n", PI * radius * radius);
+            break;
 
-	switch(fig_code)
-	{
-		case 1:  printf("Enter the radius\n");
-					scanf("%f",&radius);
-					area=3.142*radius*radius;
-					printf("Area of a circle=%f\n", area);
-					break;
+        case 2:
+            printf("Enter the length and the width: ");
+            scanf("%f %f", &length, &width);
+            printf("Area = %.2f\n", length * width);
+            break;
 
-		case 2:  printf("Enter the bredth and length\n");
-					scanf("%f %f",&bredth, &length);
-					area=bredth *length;
-					printf("Area of a Reactangle=%f\n", area);
-					break;
+        case 3:
+            printf("Enter the base and the height: ");
+            scanf("%f %f", &base, &height);
+            printf("Area = %.2f\n", 0.5 * base * height);
+            break;
 
-		case 3:  printf("Enter the base and height\n");
-					scanf("%f %f",&base,&height);
-					area=0.5 *base*height;
-					printf("Area of a Triangle=%f\n", area);
-					break;
+        case 4:
+            printf("Enter the side: ");
+            scanf("%f", &side);
+            printf("Area = %.2f\n", side * side);
+            break;
 
-		case 4:  printf("Enter the side\n");
-					scanf("%f",&side);
-					area=side * side;
-					printf("Area of a Square=%f\n", area);
-					break;
+        default:
+            printf("Please choose a number from 1 to 4.\n");
+            break;
+    }
 
-		default: printf("Error in figure code\n");
-					break;
+    getch();
+    return 0;
+}
 
-	}   /* End of switch */
-	getch();
-
-}   /* End of main() */
-/*----------------------------------------------------
+/*
 Output
+
 Run 1
--------------------------
- 1 --> Circle
- 2 --> Rectangle
- 3 --> Triangle
- 4 --> Square
--------------------------
-Enter the Figure code
-2
-Enter the bredth and length
-2
-6
-Area of a Reactangle=12.000000
+1. Circle
+2. Rectangle
+3. Triangle
+4. Square
+Choose a figure (1 to 4): 1
+Enter the radius: 7
+Area = 153.94
 
 Run 2
--------------------------
- 1 --> Circle
- 2 --> Rectangle
- 3 --> Triangle
- 4 --> Square
--------------------------
-Enter the Figure code
-3
- Enter the base and height
-5
-7
-Area of a Triangle=17.500000
-
-------------------------------------------------------*/
-
+1. Circle
+2. Rectangle
+3. Triangle
+4. Square
+Choose a figure (1 to 4): 3
+Enter the base and the height: 5 7
+Area = 17.50
+*/

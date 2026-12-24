@@ -1,36 +1,46 @@
-/**********************************************************
- Statement - Delete duplicate elements in an array
+/*******************************************************
+ Statement - Delete duplicate elements from an array
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
- **********************************************************/
+ *******************************************************/
 
-#include<stdio.h>
-#include<conio.h>
+#include <stdio.h>
+#include <conio.h>
 
-void main()
+#define MAX 20
+
+int main(void)
 {
-    int arr[20], i, j, k, size;
+    int number[MAX];
+    int size, i, j, k;
     clrscr();
-    
-    printf("\nEnter array size : ");
+
+    printf("How many numbers (1 to %d)? ", MAX);
     scanf("%d", &size);
-    
-    printf("Enter Numbers : \n");
-    for (i = 0; i < size; i++)
+    if (size < 1 || size > MAX)
     {
-        scanf("%d", &arr[i]);
+        printf("Please enter 1 to %d.\n", MAX);
+        getch();
+        return 0;
     }
-    
-    printf("\nArray with Unique list  : ");
+
+    printf("Enter %d numbers: ", size);
     for (i = 0; i < size; i++)
     {
-        for (j = i + 1; j < size;)
+        scanf("%d", &number[i]);
+    }
+
+    for (i = 0; i < size; i++)
+    {
+        j = i + 1;
+        while (j < size)
         {
-            if (arr[j] == arr[i])
+            if (number[j] == number[i])
             {
-                for (k = j; k < size; k++)
+                /* Close the gap: move the rest to the left */
+                for (k = j; k < size - 1; k++)
                 {
-                    arr[k] = arr[k + 1];
+                    number[k] = number[k + 1];
                 }
                 size--;
             }
@@ -40,10 +50,21 @@ void main()
             }
         }
     }
-    
-    for (i = 0; i < size; i++) {
-        printf("%d ", arr[i]);
+
+    printf("Without duplicates: ");
+    for (i = 0; i < size; i++)
+    {
+        printf("%d ", number[i]);
     }
-    
+
     getch();
+    return 0;
 }
+
+/*
+Output
+
+How many numbers (1 to 20)? 7
+Enter 7 numbers: 1 2 2 3 1 4 3
+Without duplicates: 1 2 3 4
+*/

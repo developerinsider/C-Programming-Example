@@ -1,91 +1,98 @@
 /*******************************************************
- Statement - Accept a list of data items and find the second largest and second smallest elements in it.
+ Statement - Find the second largest and the second smallest
+             number in a list, and look for their average
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
  *******************************************************/
 
-/* Accept a list of data items and find the second
- largest and second smallest elements in it. And also computer the average
- of both. And search for the average value whether it is present in the
- array or not. Display appropriate message on successful search.    */
-
 #include <stdio.h>
 #include <conio.h>
 
-void main ()
+#define MAX 30
+
+int main(void)
 {
-    int number[30];
-    int i,j,a,n,counter,ave;
+    int number[MAX];
+    int n, i, j, temp;
+    int large, small, found = 0;
+    long sum;
     clrscr();
-    
-    printf ("Enter the value of N\n");
-    scanf ("%d", &n);
-    
-    printf ("Enter the numbers \n");
-    for (i=0; i<n; ++i)
-        scanf ("%d",&number[i]);
-    
-    for (i=0; i<n; ++i)
+
+    printf("How many numbers (2 to %d)? ", MAX);
+    scanf("%d", &n);
+    if (n < 2 || n > MAX)
     {
-        for (j=i+1; j<n; ++j)
+        printf("Please enter 2 to %d.\n", MAX);
+        getch();
+        return 0;
+    }
+
+    printf("Enter %d numbers: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &number[i]);
+
+    /* Sort from large to small */
+    for (i = 0; i < n - 1; i++)
+    {
+        for (j = i + 1; j < n; j++)
         {
             if (number[i] < number[j])
             {
-                a        = number[i];
+                temp = number[i];
                 number[i] = number[j];
-                number[j] = a;
+                number[j] = temp;
             }
         }
     }
-    
-    printf ("The numbers arranged in descending order are given below\n");
-    for (i=0; i<n; ++i)
-    {
-        printf ("%d\n",number[i]);
-    }
-    
-    printf ("The 2nd largest number is  = %d\n", number[1]);
-    printf ("The 2nd smallest number is = %d\n", number[n-2]);
-    
-    ave = (number[1] +number[n-2])/2;
-    counter = 0;
-    
-    for (i=0; i<n; ++i)
-    {
-        if (ave == number[i])
-        {
-            ++counter;
-        }
-    }
-    if (counter == 0 )
-        printf ("The average of %d  and %d is = %d is not in the array\n", number[1], number[n-2], ave);
-    else
-        printf ("The average of %d  and %d in array is %d in numbers\n",number[1], number[n-2], counter);
-    
-    getch();
-}           /* End of main() */
 
-/*-------------------------------------------------------
- Output
- Enter the value of N
- 6
- Enter the numbers
- 30
- 80
- 10
- 40
- 70
- 90
- The numbers arranged in descending order are given below
- 90
- 80
- 70
- 40
- 30
- 10
- The 2nd largest number is  = 80
- The 2nd smallest number is = 30
- The average of 80  and 30 is = 55 is not in the array
- 
- 
- -------------------------------------------------------*/
+    printf("Sorted: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", number[i]);
+    printf("\n");
+
+    /* Skip equal numbers: in 9 9 5 the second largest is 5 */
+    large = 0;
+    while (large < n && number[large] == number[0])
+        large++;
+    small = n - 1;
+    while (small >= 0 && number[small] == number[n - 1])
+        small--;
+
+    if (large == n)
+    {
+        printf("All numbers are equal.\n");
+        getch();
+        return 0;
+    }
+
+    printf("Second largest : %d\n", number[large]);
+    printf("Second smallest: %d\n", number[small]);
+
+    /* Compare with twice the number, so that nothing is rounded */
+    sum = (long)number[large] + number[small];
+    for (i = 0; i < n; i++)
+    {
+        if (2L * number[i] == sum)
+            found = 1;
+    }
+
+    printf("Their average %.1f is ", sum / 2.0);
+    if (found)
+        printf("in the list.\n");
+    else
+        printf("not in the list.\n");
+
+    getch();
+    return 0;
+}
+
+/*
+Output
+
+How many numbers (2 to 30)? 6
+Enter 6 numbers: 30 80 10 40 70 90
+Sorted: 90 80 70 40 30 10
+Second largest : 80
+Second smallest: 30
+Their average 55.0 is not in the list.
+*/

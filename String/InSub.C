@@ -1,71 +1,56 @@
 /*******************************************************
-Statement - Insert substring into a string
-Programmer - Vineet Choudhary
-Written For - https://developerinsider.co
-*******************************************************/
+ Statement - Insert a text into another text
+ Programmer - Vineet Choudhary
+ Written For - https://developerinsider.co
+ *******************************************************/
 
 #include <stdio.h>
-#include <conio.h>
 #include <string.h>
-#include <stdlib.h>
- 
-void insert_substring(char*, char*, int);
-char* substring(char*, int, int);
- 
-void main()
-{
-   char text[100], substring[100];
-   int position;
-   clrscr();
+#include <conio.h>
 
-   printf("Enter some text\n");
-   gets(text);
- 
-   printf("Enter the string to insert\n");
-   gets(substring);
- 
-   printf("Enter the position to insert\n");
-   scanf("%d", &position);
- 
-   insert_substring(text, substring, position);
- 
-   printf("%s\n",text);
- 
-   getch();
-}
- 
-void insert_substring(char *a, char *b, int position)
+int main(void)
 {
-   char *f, *e;
-   int length;
- 
-   length = strlen(a);
- 
-   f = substring(a, 1, position - 1 );      
-   e = substring(a, position, length-position+1);
- 
-   strcpy(a, "");
-   strcat(a, f);
-   free(f);
-   strcat(a, b);
-   strcat(a, e);
-   free(e);
+    char text[100], insert[100], result[200];
+    int position;
+    clrscr();
+
+    printf("Enter a text: ");
+    fgets(text, sizeof(text), stdin);
+    text[strcspn(text, "\n")] = '\0';
+
+    printf("Enter the text to insert: ");
+    fgets(insert, sizeof(insert), stdin);
+    insert[strcspn(insert, "\n")] = '\0';
+
+    printf("Insert it before character number: ");
+    scanf("%d", &position);
+
+    if (position < 1 || position > (int)strlen(text) + 1)
+    {
+        printf("The text has no such position.\n");
+        getch();
+        return 0;
+    }
+
+    /* The part before the position */
+    strncpy(result, text, position - 1);
+    result[position - 1] = '\0';
+
+    /* The new text, then the rest of the old one */
+    strcat(result, insert);
+    strcat(result, text + position - 1);
+
+    printf("Result: %s\n", result);
+
+    getch();
+    return 0;
 }
- 
-char *substring(char *string, int position, int length) 
-{
-   char *pointer;
-   int c;
- 
-   pointer = malloc(length+1);
- 
-   if( pointer == NULL )
-       exit(EXIT_FAILURE);
- 
-   for( c = 0 ; c < length ; c++ ) 
-      *(pointer+c) = *((string+position-1)+c);       
- 
-   *(pointer+c) = '\0';
- 
-   return pointer;
-}
+
+/*
+Output
+
+Enter a text: I like games
+Enter the text to insert: video
+Insert it before character number: 8
+Result: I like video games
+*/

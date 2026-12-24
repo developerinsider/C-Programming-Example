@@ -1,5 +1,5 @@
 /*******************************************************
- Statement - Print Diamond
+ Statement - Print a diamond of stars
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
  *******************************************************/
@@ -7,43 +7,47 @@
 #include <stdio.h>
 #include <conio.h>
 
-void main()
+int main(void)
 {
-    int n, c, k, space = 1;
+    int rows, row, i;
     clrscr();
-    
-    printf("Enter number of rows\n");
-    scanf("%d", &n);
-    
-    space = n - 1;
-    
-    for (k = 1; k <= n; k++)
+
+    printf("Enter the number of rows for the upper half: ");
+    scanf("%d", &rows);
+
+    /* The upper half: fewer spaces and more stars in every row */
+    for (row = 1; row <= rows; row++)
     {
-        for (c = 1; c <= space; c++)
+        for (i = 1; i <= rows - row; i++)
             printf(" ");
-        
-        space--;
-        
-        for (c = 1; c <= 2*k-1; c++)
+        for (i = 1; i <= 2 * row - 1; i++)
             printf("*");
-        
         printf("\n");
     }
-    
-    space = 1;
-    
-    for (k = 1; k <= n - 1; k++)
+
+    /* The lower half: the same rows again, from large to small */
+    for (row = rows - 1; row >= 1; row--)
     {
-        for (c = 1; c <= space; c++)
+        for (i = 1; i <= rows - row; i++)
             printf(" ");
-        
-        space++;
-        
-        for (c = 1 ; c <= 2*(n-k)-1; c++)
+        for (i = 1; i <= 2 * row - 1; i++)
             printf("*");
-        
         printf("\n");
     }
-    
+
     getch();
+    return 0;
 }
+
+/*
+Output
+
+Enter the number of rows for the upper half: 4
+   *
+  ***
+ *****
+*******
+ *****
+  ***
+   *
+*/

@@ -1,58 +1,76 @@
-/**************************************************************************
-Statement - ATM money dispatch count while currencies are 1000,500 and 100
-Programmer - Vineet Choudhary
-Written For - https://developerinsider.co
-***************************************************************************/
+/*******************************************************
+ Statement - Count the notes an ATM pays out
+             with notes of 1000, 500 and 100
+ Programmer - Vineet Choudhary
+ Written For - https://developerinsider.co
+ *******************************************************/
 
-#include<stdio.h>
-#include<conio.h>
+#include <stdio.h>
+#include <conio.h>
 
-int totalThousand =1000;
-int totalFiveFundred =1000;
-int totalOneHundred =1000;
+/* Notes of each kind in the machine. The L makes them long:
+   in Turbo C++ an int ends at 32767. */
+#define STOCK_1000 1000L
+#define STOCK_500  1000L
+#define STOCK_100  1000L
 
-void main(){
-
-    unsigned long withdrawAmount;
-    unsigned long totalMoney;
-    int thousand=0,fiveHundred=0,oneHundred=0;
+int main(void)
+{
+    long amount, rest, total;
+    long thousands, fiveHundreds, hundreds;
     clrscr();
 
-    printf("Enter the amount in multiple of 100: ");
-    scanf("%lu",&withdrawAmount);
+    printf("Enter an amount (a multiple of 100): ");
+    scanf("%ld", &amount);
 
-    if(withdrawAmount %100 != 0){
-	 printf("Invalid amount;");
-	 getch();
-	 return;
+    total = STOCK_1000 * 1000 + STOCK_500 * 500 + STOCK_100 * 100;
+
+    if (amount <= 0 || amount % 100 != 0)
+    {
+        printf("Please enter a multiple of 100.\n");
     }
-
-    totalMoney = totalThousand * 1000 + totalFiveFundred* 500 +  totalOneHundred*100;
-
-    if(withdrawAmount > totalMoney){
-	 printf("Sorry,Insufficient money");
-	 getch();
-	 return;
+    else if (amount > total)
+    {
+        printf("Sorry, the machine holds only %ld.\n", total);
     }
+    else
+    {
+        rest = amount;
 
-    thousand = withdrawAmount / 1000;
-    if(thousand > totalThousand)
-         thousand = totalThousand;
-    withdrawAmount = withdrawAmount - thousand * 1000;
+        /* Use the largest notes first, but not more than we have */
+        thousands = rest / 1000;
+        if (thousands > STOCK_1000)
+            thousands = STOCK_1000;
+        rest = rest - thousands * 1000;
 
-    if (withdrawAmount > 0){
-         fiveHundred = withdrawAmount / 500;
-         if(fiveHundred > totalFiveFundred)
-             fiveHundred = totalFiveFundred;
-         withdrawAmount = withdrawAmount - fiveHundred * 500;
+        fiveHundreds = rest / 500;
+        if (fiveHundreds > STOCK_500)
+            fiveHundreds = STOCK_500;
+        rest = rest - fiveHundreds * 500;
+
+        hundreds = rest / 100;
+
+        printf("Notes of 1000: %ld\n", thousands);
+        printf("Notes of  500: %ld\n", fiveHundreds);
+        printf("Notes of  100: %ld\n", hundreds);
     }
-
-    if (withdrawAmount > 0)
-         oneHundred = withdrawAmount / 100;
-
-    printf("Total 1000 note: %d\n",thousand);
-    printf("Total  500 note: %d\n",fiveHundred);
-    printf("Total  100 note: %d\n",oneHundred);
 
     getch();
+    return 0;
 }
+
+/*
+Output
+
+Run 1
+Enter an amount (a multiple of 100): 2800
+Notes of 1000: 2
+Notes of  500: 1
+Notes of  100: 3
+
+Run 2
+Enter an amount (a multiple of 100): 27200
+Notes of 1000: 27
+Notes of  500: 0
+Notes of  100: 2
+*/

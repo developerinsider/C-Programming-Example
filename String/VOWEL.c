@@ -1,5 +1,5 @@
 /*******************************************************
- Statement - Delete vowels from a string
+ Statement - Delete the vowels from a text
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
  *******************************************************/
@@ -8,49 +8,50 @@
 #include <string.h>
 #include <conio.h>
 
-int check_vowel(char);
+int isVowel(char c);
 
-void main()
+int main(void)
 {
-    char s[100], t[100];
-    int i, j = 0;
+    char text[100];
+    int i, kept = 0;
     clrscr();
-    
-    printf("Enter a string to delete vowels\n");
-    gets(s);
-    
-    for(i = 0; s[i] != '\0'; i++) {
-        if(check_vowel(s[i]) == 0) {       //not a vowel
-            t[j] = s[i];
-            j++;
+
+    printf("Enter a text: ");
+    fgets(text, sizeof(text), stdin);
+    text[strcspn(text, "\n")] = '\0';
+
+    /* Copy every character that stays to the next free place */
+    for (i = 0; text[i] != '\0'; i++)
+    {
+        if (!isVowel(text[i]))
+        {
+            text[kept] = text[i];
+            kept++;
         }
     }
-    
-    t[j] = '\0';
-    
-    strcpy(s, t);    //We are changing initial string
-    
-    printf("String after deleting vowels: %s\n", s);
-    
+    text[kept] = '\0';
+
+    printf("Without vowels: %s\n", text);
+
     getch();
+    return 0;
 }
 
-
-int check_vowel(char c)
+int isVowel(char c)
 {
-    switch(c) {
-        case 'a':
-        case 'A':
-        case 'e':
-        case 'E':
-        case 'i':
-        case 'I':
-        case 'o':
-        case 'O':
-        case 'u':
-        case 'U':
+    switch (c)
+    {
+        case 'a': case 'e': case 'i': case 'o': case 'u':
+        case 'A': case 'E': case 'I': case 'O': case 'U':
             return 1;
         default:
             return 0;
     }
 }
+
+/*
+Output
+
+Enter a text: Developer Insider
+Without vowels: Dvlpr nsdr
+*/

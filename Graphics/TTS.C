@@ -1,69 +1,74 @@
-/**********************************************
- Statement - Traffic Light Simulation
+/*******************************************************
+ Statement - Simulate a traffic light
  Programmer - Vineet Choudhary
  Written For - https://developerinsider.co
- **********************************************/
+ *******************************************************/
 
-#include<graphics.h>
-#include<conio.h>
-#include<dos.h>
-#include<stdlib.h>
+#include <graphics.h>
+#include <stdio.h>
+#include <conio.h>
+#include <dos.h>
 
-main()
+void showLight(int active, char *text);
+void lamp(int y, int color, int isOn);
+void waitSeconds(int seconds);
+
+int main(void)
 {
-   int gd = DETECT, gm, midx, midy;
+    int driver = DETECT, mode;
 
-   initgraph(&gd, &gm, "C:\\TURBOC3\\BGI");
+    initgraph(&driver, &mode, "C:\\TURBOC3\\BGI");
+    if (graphresult() != grOk)
+    {
+        printf("Graphics mode could not be started.\n");
+        getch();
+        return 1;
+    }
 
-   midx = getmaxx()/2;
-   midy = getmaxy()/2;
+    settextstyle(DEFAULT_FONT, HORIZ_DIR, 2);
 
-   setcolor(RED);
-   settextstyle(SCRIPT_FONT, HORIZ_DIR, 3);
-   settextjustify(CENTER_TEXT, CENTER_TEXT);
-   outtextxy(midx, midy-10, "Traffic Light Simulation");
-   outtextxy(midx, midy+10, "Press any key to start");
-   getch();
-   cleardevice();
-   setcolor(WHITE);
-   settextstyle(DEFAULT_FONT, HORIZ_DIR, 1);
-   rectangle(midx-30,midy-80,midx+30,midy+80);
-   circle(midx, midy-50, 22);
-   setfillstyle(SOLID_FILL,RED);
-   floodfill(midx, midy-50,WHITE);
-   setcolor(BLUE);
-   outtextxy(midx,midy-50,"STOP");
-   delay(2000);
-   graphdefaults();
-   cleardevice();
-   setcolor(WHITE);
-   rectangle(midx-30,midy-80,midx+30,midy+80);
-   circle(midx, midy, 20);
-   setfillstyle(SOLID_FILL,YELLOW);
-   floodfill(midx, midy,WHITE);
-   setcolor(BLUE);
-   outtextxy(midx-18,midy-3,"READY");
+    while (!kbhit())
+    {
+        showLight(1, "STOP");
+        waitSeconds(3);
+        showLight(2, "READY");
+        waitSeconds(1);
+        showLight(3, "GO");
+        waitSeconds(3);
+    }
 
-   delay(2000);
-   cleardevice();
-   setcolor(WHITE);
-   rectangle(midx-30,midy-80,midx+30,midy+80);
-   circle(midx, midy+50, 22);
-   setfillstyle(SOLID_FILL,GREEN);
-   floodfill(midx, midy+50,WHITE);
-   setcolor(BLUE);
-   outtextxy(midx-7,midy+48,"GO");
-   setcolor(RED);
-   settextstyle(SCRIPT_FONT, HORIZ_DIR, 4);
-   outtextxy(midx-150, midy+100, "Press any key to exit...");
-   getch();
-   clrscr();
-   cleardevice();
-   setcolor(RED);
-   settextstyle(SCRIPT_FONT, HORIZ_DIR, 3);
-   settextjustify(CENTER_TEXT, CENTER_TEXT);
-   outtextxy(midx, midy, "Project by https://developerinsider.co");
-   delay(5000);
-   closegraph();
-   return 0;
+    getch();
+    closegraph();
+    return 0;
+}
+
+/* 1 is red, 2 is yellow, 3 is green */
+void showLight(int active, char *text)
+{
+    cleardevice();
+    outtextxy(20, 20, "Press a key to stop");
+
+    rectangle(270, 90, 370, 390);
+    lamp(140, LIGHTRED, active == 1);
+    lamp(240, YELLOW, active == 2);
+    lamp(340, LIGHTGREEN, active == 3);
+
+    outtextxy(400, 45 + active * 100 - 12, text);
+}
+
+void lamp(int y, int color, int isOn)
+{
+    setcolor(DARKGRAY);
+    setfillstyle(SOLID_FILL, isOn ? color : BLACK);
+    fillellipse(320, y, 38, 38);
+    setcolor(WHITE);
+}
+
+/* Waits in small steps, so that a key ends it at once */
+void waitSeconds(int seconds)
+{
+    int i;
+
+    for (i = 0; i < seconds * 10 && !kbhit(); i++)
+        delay(100);
 }
