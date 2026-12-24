@@ -50,8 +50,11 @@ def dosbox(drive, commands, limit):
 
 def script(run):
     """Turns a run from programs.json into the script for KF: what to type and when to take a photo."""
-    codes, photos = [IDLE, 0], 0
     steps = run.get("steps") or [*run.get("type", []), "@photo", "@key"]
+    # A photo shows everything only when the program waits for a key. Animations never
+    # wait, so their steps begin with @wait and say how long to let them run.
+    codes = [] if steps[0].startswith(("@wait", "@idle")) else [IDLE, 0]
+    photos = 0
     for step in steps:
         command, *numbers = step.split() if step.startswith("@") else ("", )
         if command == "@photo":
@@ -72,8 +75,6 @@ def script(run):
             for letter in step:
                 codes += [TYPE, ord(letter)]
             codes += [TYPE, ENTER]
-    if steps[0].startswith("@"):
-        codes = codes[2:]
     return struct.pack("<%dH" % len(codes), *codes)
 
 
@@ -165,7 +166,8 @@ def test(drive, number, path, example, options):
             with open(os.path.join(ROOT, path), "w", newline="\n") as file:
                 file.write(wanted)
         elif wanted != source:
-            problems.append("the Output comment differs from the real screen. Use --write to update it.")
+            problems.append("the Output comment differs from the real screen. Use --write to update it.\n"
+                            + "\n".join(line for view in texts for line in view))
     return problems
 
 
