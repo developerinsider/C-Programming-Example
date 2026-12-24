@@ -6,14 +6,14 @@
 ```
 # C Programming Examples
 
-70 small C programs for beginners. Each one is explained in simple words on [developerinsider.co](https://developerinsider.co/c-programming-language-example-by-topics/), and all of them were compiled and run in Turbo C++ 3.0.
+74 small C programs for beginners. Each one is explained in simple words on [developerinsider.co](https://developerinsider.co/c-programming-language-example-by-topics/), and all of them were compiled and run in Turbo C++ 3.0.
 
 | Topic | Programs |
 |---|---|
-| [First programs](Introduction/README.MD) | 4 |
+| [First programs](Introduction/README.MD) | 6 |
 | [Decisions with if and switch](If-else-switch/README.MD) | 9 |
 | [Loops](Loops/README.MD) | 12 |
-| [Functions and recursion](Functions/README.MD) | 2 |
+| [Functions and recursion](Functions/README.MD) | 3 |
 | [Arrays](Array/README.MD) | 11 |
 | [Strings](String/README.MD) | 7 |
 | [Pointers](Pointer/README.MD) | 4 |
@@ -21,7 +21,7 @@
 | [Files](FileHandling/README.MD) | 3 |
 | [Graphics](Graphics/README.MD) | 6 |
 | [Command line arguments](CommandLineArgs/README.MD) | 1 |
-| [More programs](Others/README.MD) | 5 |
+| [More programs](Others/README.MD) | 6 |
 | [Interview problem](Interview/README.MD) | 1 |
 | [Small project](Project/README.MD) | 1 |
 
@@ -45,7 +45,7 @@ This compiles every program as C and as C++ in the real Turbo C++, types the inp
 1. Save it in the folder of its topic. Use a DOS file name: up to 8 letters or digits, then `.C`.
 2. Keep every line at 68 characters or less, so that it fits on a phone and in the Turbo C++ editor.
 3. Declare all variables at the start of a block. Turbo C++ does not accept `int i` later in the block or inside `for (...)`.
-4. Add its input to `tests/programs.json`. `show` runs appear in the **Output** comment, `check` runs must print the text in `expect`.
+4. Add its input to `tests/programs.json`. `show` runs appear in the **Output** comment, `check` runs must print the text in `expect`. If the program stops without waiting for a key, add `"ends": true`.
 5. Run `python3 tests/run.py --write name`. This writes the real screen into the **Output** comment.
 6. Add it to the list in the README of its folder.
 

@@ -8,6 +8,7 @@
 
 Each example is compiled as C and as C++ and must give no error and no warning. Then it runs with
 the input from programs.json. KF.C types this input like a reader and photographs the screen.
+A run with "ends" is for a program that stops by itself: the photo is taken after its end.
 
 DOSBOX and TURBOC3 name another DOSBox Staging or another Turbo C++ folder. The default is the
 Turbo C++ app for macOS from https://developerinsider.co/turbocpp/. Your files are never changed:
@@ -50,10 +51,10 @@ def dosbox(drive, commands, limit):
 
 def script(run):
     """Turns a run from programs.json into the script for KF: what to type and when to take a photo."""
-    steps = run.get("steps") or [*run.get("type", []), "@photo", "@key"]
+    steps = run.get("steps") or run.get("type", []) + ([] if run.get("ends") else ["@photo", "@key"])
     # A photo shows everything only when the program waits for a key. Animations never
     # wait, so their steps begin with @wait and say how long to let them run.
-    codes = [] if steps[0].startswith(("@wait", "@idle")) else [IDLE, 0]
+    codes = [] if steps and steps[0].startswith(("@wait", "@idle")) else [IDLE, 0]
     photos = 0
     for step in steps:
         command, *numbers = step.split() if step.startswith("@") else ("", )
@@ -123,16 +124,19 @@ def test(drive, number, path, example, options):
     place = os.path.join(drive, folder)
     os.makedirs(place)
     source = open(os.path.join(ROOT, path), encoding="ascii").read()
-    with open(place + "/PROG.C", "w", newline="\r\n") as file:
+    dos = os.path.basename(path).upper()  # some messages show the name of the file
+    with open(place + "/" + dos, "w", newline="\r\n") as file:
         file.write(source)
     runs = [*example.get("show", []), *example.get("check", [])]
-    commands = ["cd \\" + folder, "tcc -P -c -oCPP.OBJ PROG.C > CPP.TXT", "tcc PROG.C GRAPHICS.LIB > C.TXT", "config -set cpu_cycles=20000"]
+    commands = ["echo off", "cd \\" + folder, "tcc -P -c -oCPP.OBJ %s > CPP.TXT" % dos, "tcc -ePROG.EXE %s GRAPHICS.LIB > C.TXT" % dos, "config -set cpu_cycles=20000"]
     for n, run in enumerate(runs):
         with open(place + "/K%d.KEY" % n, "wb") as file:
             file.write(script(run))
         # Every run starts with the same files
         commands += ["del *.DAT > NUL", *("copy C:\\%s\\FILES\\%s . > NUL" % (folder, name) for name in example.get("files", {}))]
         commands += ["cls", "\\KF K%d.KEY C:\\%s\\R%d_#.BIN" % (n, folder, n), "PROG.EXE " + run.get("args", "")]
+        if run.get("ends"):
+            commands.append("\\KF /D C:\\%s\\R%d_0.BIN" % (folder, n))
     if example.get("files"):
         os.makedirs(place + "/FILES")
         for name, text in example["files"].items():

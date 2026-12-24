@@ -26,6 +26,16 @@
       {"type": ["30000 10000"], "expect": "= -25536"}
     ]
   },
+  "Introduction/PRECED.C": {
+    "show": [
+      {}
+    ]
+  },
+  "Introduction/CAST.C": {
+    "show": [
+      {}
+    ]
+  },
   "If-else-switch/IfLap.c": {
     "show": [
       {"type": ["2024"]},
@@ -377,6 +387,11 @@
       {"type": ["10"], "expect": "Moves: 1023"}
     ]
   },
+  "Functions/STORAGE.C": {
+    "show": [
+      {}
+    ]
+  },
   "String/CAnag.c": {
     "show": [
       {"type": ["listen", "silent"]},
@@ -549,6 +564,15 @@
     "check": [
       {"type": ["7 7"], "expect": "a = 7, b = 7"},
       {"type": ["-3 9"], "expect": "a = 9, b = -3"}
+    ]
+  },
+  "Others/ASSERT.C": {
+    "show": [
+      {"type": ["10 2"]},
+      {"type": ["10 0"], "ends": true}
+    ],
+    "check": [
+      {"type": ["-9 3"], "expect": "-9 / 3 = -3"}
     ]
   },
   "CommandLineArgs/ARGS.C": {

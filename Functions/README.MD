@@ -4,5 +4,6 @@
 |---|---|---|---|
 | [GCD.C](GCD.C) | Find the greatest common divisor and the least common multiple. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Functions/GCD.C?raw=true~GCD.C) | [Explanation](https://developerinsider.co/gcd-and-lcm-c-program/) |
 | [HANOI.C](HANOI.C) | Move a tower of disks to another rod, with a function that calls itself. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Functions/HANOI.C?raw=true~HANOI.C) | [Explanation](https://developerinsider.co/tower-of-hanoi-c-program/) |
+| [STORAGE.C](STORAGE.C) | Two counters in one function. Why does only one of them remember its value? | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Functions/STORAGE.C?raw=true~STORAGE.C) | [Explanation](https://developerinsider.co/storage-classes-c-program/) |
 
 [All topics](../README.md)
