@@ -1,16 +1,15 @@
-* AREA.C - Find the ares of different geometrical figures such as circle, square, rectangle
-    * [Open in Turbo C++](http://www.developerinsider.in/assets/pages/runturbocpp.html?run=turbocpp:~developerinsider.in~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/AREA.C?raw=true~AREAM.C)
-    * [Post](http://www.developerinsider.in/2016/04/09/find-the-ares-of-different-geometrical-figures-such-as-circle-square-rectangle/)
-* ATMD.C - ATM money dispatch count while currencies are 1000,500 and 100
-    * [Open in Turbo C++](http://www.developerinsider.in/assets/pages/runturbocpp.html?run=turbocpp:~developerinsider.in~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/ATMD.C?raw=true~ATMD.C)
-    * [Post](http://www.developerinsider.in/2016/04/09/atm-money-dispatch-count-while-currencies-are-1000-500-and-100/)
-* BrkEr.C - Switch case (Resolve Error)
-    * [Open in Turbo C++](http://www.developerinsider.in/assets/pages/runturbocpp.html?run=turbocpp:~developerinsider.in~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/BrkEr.c?raw=true~BRKER.C)
-    * [Post](http://www.developerinsider.in/2016/04/09/switch-case-resolve-error-in-program-c-language-programming/)
-* BayM.c - Display Day of the month.
-    * [Open in Turbo C++](http://www.developerinsider.in/assets/pages/runturbocpp.html?run=turbocpp:~developerinsider.in~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/DayM.c?raw=true~DAYM.C)
-    * [Post](http://www.developerinsider.in/2016/04/09/display-day-for-the-entered-date-by-user-c-language-programming/)
-* IfLap.c - Prefect Leap Year
-    * [Open in Turbo C++](http://www.developerinsider.in/assets/pages/runturbocpp.html?run=turbocpp:~developerinsider.in~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/IfLap.c?raw=true~IFLEP.C)
-    * [Post](http://www.developerinsider.in/2016/04/09/find-leap-year-c-language-programming/)
-    
+# Decisions with if and switch
+
+| Program | What it does | | |
+|---|---|---|---|
+| [GRT100.C](GRT100.C) | Compare a number with 100 and print one of three answers. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/GRT100.C?raw=true~GRT100.C) | [Explanation](https://developerinsider.co/check-number-is-greater-than-100-or-not-c-programming/) |
+| [LARGEST.C](LARGEST.C) | Read three numbers and find the largest one with two comparisons. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/LARGEST.C?raw=true~LARGEST.C) | [Explanation](https://developerinsider.co/largest-of-three-numbers-c-program/) |
+| [IfLap.c](IfLap.c) | Check whether a year has 366 days. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/IfLap.c?raw=true~IFLAP.C) | [Explanation](https://developerinsider.co/find-leap-year-c-language-programming/) |
+| [CALC.C](CALC.C) | Read a calculation such as 12 * 5 and print the result. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/CALC.C?raw=true~CALC.C) | [Explanation](https://developerinsider.co/calculator-with-switch-c-program/) |
+| [BrkEr.c](BrkEr.c) | The program prints two lines instead of one. Can you find the mistake? | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/BrkEr.c?raw=true~BRKER.C) | [Explanation](https://developerinsider.co/switch-case-resolve-error-in-program-c-language-programming/) |
+| [BRKFIX.C](BRKFIX.C) | The corrected program with break. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/BRKFIX.C?raw=true~BRKFIX.C) | [Explanation](https://developerinsider.co/switch-case-resolve-error-in-program-c-language-programming/) |
+| [AREA.C](AREA.C) | Choose a figure from a menu and calculate its area. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/AREA.C?raw=true~AREA.C) | [Explanation](https://developerinsider.co/find-the-ares-of-different-geometrical-figures-such-as-circle-square-rectangle/) |
+| [DayM.c](DayM.c) | Enter a date and find out whether it is a Monday or a Sunday. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/DayM.c?raw=true~DAYM.C) | [Explanation](https://developerinsider.co/display-day-for-the-entered-date-by-user-c-language-programming/) |
+| [ATMD.C](ATMD.C) | Pay out an amount with as few notes of 1000, 500 and 100 as possible. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/If-else-switch/ATMD.C?raw=true~ATMD.C) | [Explanation](https://developerinsider.co/atm-money-dispatch-count-while-currencies-are-1000-500-and-100/) |
+
+[All topics](../README.md)

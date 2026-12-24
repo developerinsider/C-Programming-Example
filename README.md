@@ -4,5 +4,49 @@
 ██░▄██░██▀░░░██▄██░░██▀░░██░░░██▄░▄██░████▀░██▀░░████▀░░░░██░██▀███░▄▄▀█▄░██░██░▄██░██▀░░████▀
 ████▀░░████░░░███░░░████░████░░▀███▀░░██░░░░████░██░██░░░░██░██░░██░▀███▀░██░████▀░░████░██░██
 ```
-# C Programming Example
-C Programming Example for https://developerinsider.co/c-and-cpp-insider/
+# C Programming Examples
+
+70 small C programs for beginners. Each one is explained in simple words on [developerinsider.co](https://developerinsider.co/c-programming-language-example-by-topics/), and all of them were compiled and run in Turbo C++ 3.0.
+
+| Topic | Programs |
+|---|---|
+| [First programs](Introduction/README.MD) | 4 |
+| [Decisions with if and switch](If-else-switch/README.MD) | 9 |
+| [Loops](Loops/README.MD) | 12 |
+| [Functions and recursion](Functions/README.MD) | 2 |
+| [Arrays](Array/README.MD) | 11 |
+| [Strings](String/README.MD) | 7 |
+| [Pointers](Pointer/README.MD) | 4 |
+| [Structures and unions](Stucture/README.MD) | 4 |
+| [Files](FileHandling/README.MD) | 3 |
+| [Graphics](Graphics/README.MD) | 6 |
+| [Command line arguments](CommandLineArgs/README.MD) | 1 |
+| [More programs](Others/README.MD) | 5 |
+| [Interview problem](Interview/README.MD) | 1 |
+| [Small project](Project/README.MD) | 1 |
+
+## Run a program
+
+- **In Turbo C++:** click **Open in Turbo C++** in the list of a topic. This needs the free [Turbo C++ app](https://developerinsider.co/turbocpp/) for Windows or macOS. Press **Ctrl+F9** to run the program.
+- **With GCC or Clang:** delete the lines with `conio.h`, `clrscr()` and `getch()`. The programs in `Graphics` need `graphics.h`, which only Turbo C++ has.
+
+The last comment of each program, **Output**, shows what it really prints in Turbo C++. An `int` has 16 bits there, so some programs print other numbers with a modern compiler.
+
+## Test the programs
+
+```bash
+python3 tests/run.py
+```
+
+This compiles every program as C and as C++ in the real Turbo C++, types the input from [tests/programs.json](tests/programs.json) and compares the screen with the **Output** comment. An error, a warning or a different output makes the test fail. It runs in the background without a window and needs Python 3 and the Turbo C++ app. `python3 tests/run.py --help` lists all options.
+
+## Add a program
+
+1. Save it in the folder of its topic. Use a DOS file name: up to 8 letters or digits, then `.C`.
+2. Keep every line at 68 characters or less, so that it fits on a phone and in the Turbo C++ editor.
+3. Declare all variables at the start of a block. Turbo C++ does not accept `int i` later in the block or inside `for (...)`.
+4. Add its input to `tests/programs.json`. `show` runs appear in the **Output** comment, `check` runs must print the text in `expect`.
+5. Run `python3 tests/run.py --write name`. This writes the real screen into the **Output** comment.
+6. Add it to the list in the README of its folder.
+
+Do not rename or move a program. The website and old links open it by its path.

@@ -1,0 +1,8 @@
+# Functions and recursion
+
+| Program | What it does | | |
+|---|---|---|---|
+| [GCD.C](GCD.C) | Find the greatest common divisor and the least common multiple. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Functions/GCD.C?raw=true~GCD.C) | [Explanation](https://developerinsider.co/gcd-and-lcm-c-program/) |
+| [HANOI.C](HANOI.C) | Move a tower of disks to another rod, with a function that calls itself. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Functions/HANOI.C?raw=true~HANOI.C) | [Explanation](https://developerinsider.co/tower-of-hanoi-c-program/) |
+
+[All topics](../README.md)

@@ -1,18 +1,18 @@
-* ASCII.c - Print All ASCII Values
-    * [Open in Turbo C++](http://www.developerinsider.in/assets/pages/runturbocpp.html?run=turbocpp:~developerinsider.in~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/ASCII.c?raw=true~ASCII.C)
-    * [Post](http://www.developerinsider.in/2016/04/10/print-all-ascii-values-c-language-programming/)
-* B2D.c - Convert the given binary number into decimal
-    * [Open in Turbo C++](http://www.developerinsider.in/assets/pages/runturbocpp.html?run=turbocpp:~developerinsider.in~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/B2D.c?raw=true~B2D.C)
-    * [Post](http://www.developerinsider.in/2016/04/10/convert-a-given-binary-number-into-decimal-number-c-language-programming/)
-* BitOp.c - Convert number to binary using bitwise operators
-    * [Open in Turbo C++](http://www.developerinsider.in/assets/pages/runturbocpp.html?run=turbocpp:~developerinsider.in~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/BitOp.c?raw=true~B2DUB.C)
-    * [Post](http://www.developerinsider.in/2016/04/10/convert-a-given-binary-number-into-decimal-number-using-bitwise-operator-c-language-programming/)
-* Dimnd.c -  Print Diamond
-    * [Open in Turbo C++](http://www.developerinsider.in/assets/pages/runturbocpp.html?run=turbocpp:~developerinsider.in~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/Dimnd.c?raw=true~DIMND.C)
-    * [Post](http://www.developerinsider.in/2016/04/10/print-diamond-shape-c-language-programming/)
-* LYIR.C -  Check leap year in a range.
-    * [Open in Turbo C++](http://www.developerinsider.in/assets/pages/runturbocpp.html?run=turbocpp:~developerinsider.in~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/LYIR.C?raw=true~LYINR.C)
-    * [Post](http://www.developerinsider.in/2016/04/10/check-leap-year-in-a-range-give-by-user-c-language-programming/)
-* SinX.C -  Find the value of sin(x) using the series up to the given accuracy
-    * [Open in Turbo C++](http://www.developerinsider.in/assets/pages/runturbocpp.html?run=turbocpp:~developerinsider.in~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/SinX.c?raw=true~SinX.C)
-    * [Post](http://www.developerinsider.in/2016/04/10/find-the-value-of-sin-x-using-the-series-up-to-the-given-accuracy-without-using-library-function-c-language-programming/)
+# Loops
+
+| Program | What it does | | |
+|---|---|---|---|
+| [ONETEN.C](ONETEN.C) | The smallest useful loop: count from 1 to 10. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/ONETEN.C?raw=true~ONETEN.C) | [Explanation](https://developerinsider.co/print-1-to-10-using-for-loop-c-programming/) |
+| [ASCII.c](ASCII.c) | Print a table of all visible ASCII characters with their codes. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/ASCII.c?raw=true~ASCII.C) | [Explanation](https://developerinsider.co/print-all-ascii-values-c-language-programming/) |
+| [FACT.C](FACT.C) | Multiply all numbers from 1 to n with a loop. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/FACT.C?raw=true~FACT.C) | [Explanation](https://developerinsider.co/factorial-c-program/) |
+| [FIBO.C](FIBO.C) | Print the series 0, 1, 1, 2, 3, 5 and so on. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/FIBO.C?raw=true~FIBO.C) | [Explanation](https://developerinsider.co/fibonacci-series-c-program/) |
+| [PRIME.C](PRIME.C) | Check whether a number can be divided only by 1 and by itself. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/PRIME.C?raw=true~PRIME.C) | [Explanation](https://developerinsider.co/prime-number-c-program/) |
+| [PERFECT.C](PERFECT.C) | Check whether a number is the sum of its own divisors. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/PERFECT.C?raw=true~PERFECT.C) | [Explanation](https://developerinsider.co/check-number-is-prefect-number-or-not-c-programming/) |
+| [PALIN.C](PALIN.C) | Reverse the digits of a number and compare the result with it. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/PALIN.C?raw=true~PALIN.C) | [Explanation](https://developerinsider.co/palindrome-number-c-program/) |
+| [LYIR.C](LYIR.C) | Enter two years and list every leap year between them. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/LYIR.C?raw=true~LYIR.C) | [Explanation](https://developerinsider.co/check-leap-year-in-a-range-give-by-user-c-language-programming/) |
+| [Dimnd.c](Dimnd.c) | Print a diamond of stars with nested loops. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/Dimnd.c?raw=true~DIMND.C) | [Explanation](https://developerinsider.co/print-diamond-shape-c-language-programming/) |
+| [B2D.c](B2D.c) | Read a binary number such as 10101 and print its decimal value. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/B2D.c?raw=true~B2D.C) | [Explanation](https://developerinsider.co/convert-a-given-binary-number-into-decimal-number-c-language-programming/) |
+| [BitOp.c](BitOp.c) | Look at the single bits of a number and print them. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/BitOp.c?raw=true~BITOP.C) | [Explanation](https://developerinsider.co/convert-a-given-binary-number-into-decimal-number-using-bitwise-operator-c-language-programming/) |
+| [SinX.c](SinX.c) | Calculate the sine of an angle with a series, as exactly as you want. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Loops/SinX.c?raw=true~SINX.C) | [Explanation](https://developerinsider.co/find-the-value-of-sin-x-using-the-series-up-to-the-given-accuracy-without-using-library-function-c-language-programming/) |
+
+[All topics](../README.md)

@@ -1,0 +1,613 @@
+{
+  "Introduction/HELLO.C": {
+    "show": [
+      {}
+    ]
+  },
+  "Introduction/INT.C": {
+    "show": [
+      {"type": ["25"]}
+    ],
+    "check": [
+      {"type": ["-32768"], "expect": "You entered -32768"}
+    ]
+  },
+  "Introduction/INPUT.C": {
+    "show": [
+      {"type": ["Asha", "21", "1.65", "A"]}
+    ]
+  },
+  "Introduction/ADD.C": {
+    "show": [
+      {"type": ["2 3"]}
+    ],
+    "check": [
+      {"type": ["-5 5"], "expect": "-5 + 5 = 0"},
+      {"type": ["30000 10000"], "expect": "= -25536"}
+    ]
+  },
+  "If-else-switch/IfLap.c": {
+    "show": [
+      {"type": ["2024"]},
+      {"type": ["1900"]}
+    ],
+    "check": [
+      {"type": ["2000"], "expect": "2000 is a leap"},
+      {"type": ["2023"], "expect": "not a leap"},
+      {"type": ["2400"], "expect": "2400 is a leap"}
+    ]
+  },
+  "If-else-switch/ATMD.C": {
+    "show": [
+      {"type": ["2800"]},
+      {"type": ["27200"]}
+    ],
+    "check": [
+      {"type": ["150"], "expect": "multiple of 100"},
+      {"type": ["0"], "expect": "multiple of 100"},
+      {"type": ["-100"], "expect": "multiple of 100"},
+      {"type": ["1600000"], "expect": "Notes of 1000: 1000"},
+      {"type": ["1600100"], "expect": "holds only 1600000"},
+      {"type": ["40000"], "expect": "Notes of 1000: 40"},
+      {"type": ["1599900"], "expect": "Notes of  100: 999"}
+    ]
+  },
+  "If-else-switch/DayM.c": {
+    "show": [
+      {"type": ["24 12 2026"]},
+      {"type": ["30 2 2026"]}
+    ],
+    "check": [
+      {"type": ["1 1 1900"], "expect": "Monday"},
+      {"type": ["1 1 2000"], "expect": "Saturday"},
+      {"type": ["29 2 2024"], "expect": "Thursday"},
+      {"type": ["16 12 2015"], "expect": "Wednesday"},
+      {"type": ["29 2 2023"], "expect": "not a valid"},
+      {"type": ["31 12 9999"], "expect": "Friday"},
+      {"type": ["1 1 1583"], "expect": "Saturday"},
+      {"type": ["5 13 2026"], "expect": "not a valid"},
+      {"type": ["31 4 2026"], "expect": "not a valid"}
+    ]
+  },
+  "If-else-switch/GRT100.C": {
+    "show": [
+      {"type": ["150"]},
+      {"type": ["42"]}
+    ],
+    "check": [
+      {"type": ["100"], "expect": "exactly 100"},
+      {"type": ["101"], "expect": "greater"},
+      {"type": ["99"], "expect": "less"}
+    ]
+  },
+  "If-else-switch/BrkEr.c": {
+    "show": [
+      {}
+    ]
+  },
+  "If-else-switch/BRKFIX.C": {
+    "show": [
+      {}
+    ]
+  },
+  "If-else-switch/AREA.C": {
+    "show": [
+      {"type": ["1", "7"]},
+      {"type": ["3", "5 7"]}
+    ],
+    "check": [
+      {"type": ["2", "2.5 6"], "expect": "Area = 15.00"},
+      {"type": ["4", "9"], "expect": "Area = 81.00"},
+      {"type": ["9"], "expect": "from 1 to 4"}
+    ]
+  },
+  "If-else-switch/LARGEST.C": {
+    "show": [
+      {"type": ["12 45 7"]}
+    ],
+    "check": [
+      {"type": ["9 9 9"], "expect": "is 9"},
+      {"type": ["-5 -9 -1"], "expect": "is -1"},
+      {"type": ["8 3 2"], "expect": "is 8"},
+      {"type": ["1 2 3"], "expect": "is 3"}
+    ]
+  },
+  "If-else-switch/CALC.C": {
+    "show": [
+      {"type": ["12 * 5"]},
+      {"type": ["7 / 0"]}
+    ],
+    "check": [
+      {"type": ["7 / 2"], "expect": "Result = 3.50"},
+      {"type": ["7-9"], "expect": "Result = -2.00"},
+      {"type": ["1.5 + 2"], "expect": "Result = 3.50"},
+      {"type": ["5 % 2"], "expect": "Please use"}
+    ]
+  },
+  "Loops/ONETEN.C": {
+    "show": [
+      {}
+    ]
+  },
+  "Loops/ASCII.c": {
+    "show": [
+      {}
+    ]
+  },
+  "Loops/PERFECT.C": {
+    "show": [
+      {"type": ["28"]},
+      {"type": ["36"]}
+    ],
+    "check": [
+      {"type": ["6"], "expect": "6 is a perfect"},
+      {"type": ["496"], "expect": "496 is a perfect"},
+      {"type": ["8128"], "expect": "8128 is a perfect"},
+      {"type": ["0"], "expect": "0 is not"},
+      {"type": ["1"], "expect": "1 is not"},
+      {"type": ["-6"], "expect": "-6 is not"},
+      {"type": ["30240"], "expect": "30240 is not"}
+    ]
+  },
+  "Loops/B2D.c": {
+    "show": [
+      {"type": ["10101"]},
+      {"type": ["10201"]}
+    ],
+    "check": [
+      {"type": ["111111"], "expect": "decimal 63"},
+      {"type": ["1111111111"], "expect": "decimal 1023"},
+      {"type": ["0"], "expect": "decimal 0"},
+      {"type": ["-101"], "expect": "only the digits"}
+    ]
+  },
+  "Loops/Dimnd.c": {
+    "show": [
+      {"type": ["4"]}
+    ],
+    "check": [
+      {"type": ["1"], "expect": "*"}
+    ]
+  },
+  "Loops/LYIR.C": {
+    "show": [
+      {"type": ["1995", "2015"]}
+    ],
+    "check": [
+      {"type": ["1896", "1912"], "expect": "1896 1904 1908 1912"},
+      {"type": ["1996", "2004"], "expect": "1996 2000 2004"}
+    ]
+  },
+  "Loops/BitOp.c": {
+    "show": [
+      {"type": ["10"]},
+      {"type": ["-1"]}
+    ],
+    "check": [
+      {"type": ["0"], "expect": "0000000000000000"},
+      {"type": ["32767"], "expect": "0111111111111111"},
+      {"type": ["-32768"], "expect": "1000000000000000"}
+    ]
+  },
+  "Loops/SinX.c": {
+    "show": [
+      {"type": ["30", "0.0001"]}
+    ],
+    "check": [
+      {"type": ["90", "0.0000001"], "expect": "Sum of the series: 1.000000"},
+      {"type": ["720", "0.00001"], "expect": "0.000000"},
+      {"type": ["-45", "0.00001"], "expect": "Library function : -0.707107"},
+      {"type": ["3630", "0.0000001"], "expect": "Sum of the series: 0.500000"},
+      {"type": ["30", "0"], "expect": "greater than 0"},
+      {"type": ["0", "0.1"], "expect": "0.000000"}
+    ]
+  },
+  "Loops/FACT.C": {
+    "show": [
+      {"type": ["5"]}
+    ],
+    "check": [
+      {"type": ["0"], "expect": "0! = 1"},
+      {"type": ["12"], "expect": "12! = 479001600"},
+      {"type": ["13"], "expect": "from 0 to 12"},
+      {"type": ["1"], "expect": "1! = 1"}
+    ]
+  },
+  "Loops/FIBO.C": {
+    "show": [
+      {"type": ["10"]}
+    ],
+    "check": [
+      {"type": ["1"], "expect": "0"},
+      {"type": ["45"], "expect": "701408733"},
+      {"type": ["46"], "expect": "from 1 to 45"}
+    ]
+  },
+  "Loops/PRIME.C": {
+    "show": [
+      {"type": ["97"]},
+      {"type": ["91"]}
+    ],
+    "check": [
+      {"type": ["2"], "expect": "2 is a prime"},
+      {"type": ["1"], "expect": "1 is not"},
+      {"type": ["0"], "expect": "0 is not"},
+      {"type": ["-7"], "expect": "-7 is not"},
+      {"type": ["2147483647"], "expect": "2147483647 is a prime"},
+      {"type": ["25"], "expect": "25 is not"},
+      {"type": ["4"], "expect": "4 is not"},
+      {"type": ["3"], "expect": "3 is a prime"}
+    ]
+  },
+  "Loops/PALIN.C": {
+    "show": [
+      {"type": ["12321"]},
+      {"type": ["1234"]}
+    ],
+    "check": [
+      {"type": ["0"], "expect": "0 is a palindrome"},
+      {"type": ["999999999"], "expect": "999999999 is a palindrome"},
+      {"type": ["100"], "expect": "Reversed: 1"},
+      {"type": ["-121"], "expect": "Please enter"},
+      {"type": ["1000000000"], "expect": "Please enter"}
+    ]
+  },
+  "Array/2L2S.c": {
+    "show": [
+      {"type": ["6", "30 80 10 40 70 90"]}
+    ],
+    "check": [
+      {"type": ["5", "9 9 5 1 1"], "expect": "Second largest : 5"},
+      {"type": ["3", "4 4 4"], "expect": "All numbers are equal"},
+      {"type": ["5", "10 20 30 40 50"], "expect": "average 30.0 is in the list"},
+      {"type": ["4", "1 3 6 9"], "expect": "average 4.5 is not in the list"},
+      {"type": ["3", "32767 32766 32765"], "expect": "average 32766.0 is in the list"},
+      {"type": ["1"], "expect": "Please enter 2 to 30"},
+      {"type": ["2", "1 2"], "expect": "Second largest : 1"}
+    ]
+  },
+  "Array/CpyAr.c": {
+    "show": [
+      {"type": ["3", "10 20 30"]}
+    ],
+    "check": [
+      {"type": ["31"], "expect": "1 to 30"}
+    ]
+  },
+  "Array/Cycle.c": {
+    "show": [
+      {"type": ["5", "10 30 20 45 18"]}
+    ],
+    "check": [
+      {"type": ["1", "7"], "expect": "rotation: 7"},
+      {"type": ["30", "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30"], "expect": "30 1"}
+    ]
+  },
+  "Array/DDub.c": {
+    "show": [
+      {"type": ["7", "1 2 2 3 1 4 3"]}
+    ],
+    "check": [
+      {"type": ["4", "5 5 5 5"], "expect": "duplicates: 5"},
+      {"type": ["20", "1 2 1 2 1 2 1 2 1 2 1 2 1 2 1 2 1 2 1 2"], "expect": "duplicates: 1 2"}
+    ]
+  },
+  "Array/DelSp.c": {
+    "show": [
+      {"type": ["5", "23 10 55 81 55", "55"]},
+      {"type": ["3", "1 2 3", "9"]}
+    ],
+    "check": [
+      {"type": ["2", "4 4", "4"], "expect": "Deleted: 2"}
+    ]
+  },
+  "Array/FINDU.C": {
+    "show": [
+      {"type": ["5", "1 2 3 4 5", "4", "4 5 6 7"]}
+    ],
+    "check": [
+      {"type": ["3", "1 1 2", "1", "2"], "expect": "first array : 1"},
+      {"type": ["0", "1", "3"], "expect": "stays empty"}
+    ]
+  },
+  "Array/MiLoc.C": {
+    "show": [
+      {"type": ["5", "7 3 9 2 8"]}
+    ],
+    "check": [
+      {"type": ["3", "-5 0 5"], "expect": "smallest number is -5"},
+      {"type": ["4", "6 1 1 9"], "expect": "number 2 in the list"}
+    ]
+  },
+  "Array/Swap.c": {
+    "show": [
+      {"type": ["10 20 30 40 50 60 70 80 90 100"]}
+    ]
+  },
+  "Array/BUBBLE.C": {
+    "show": [
+      {"type": ["6", "64 34 25 12 22 11"]}
+    ],
+    "check": [
+      {"type": ["4", "1 2 3 4"], "expect": "Sorted: 1 2 3 4"},
+      {"type": ["5", "-3 5 0 -3 2"], "expect": "Sorted: -3 -3 0 2 5"}
+    ]
+  },
+  "Array/BINSRCH.C": {
+    "show": [
+      {"type": ["45"]},
+      {"type": ["20"]}
+    ],
+    "check": [
+      {"type": ["3"], "expect": "index 0"},
+      {"type": ["90"], "expect": "index 9"},
+      {"type": ["1"], "expect": "1 is not"},
+      {"type": ["99"], "expect": "99 is not"}
+    ]
+  },
+  "Array/MATMUL.C": {
+    "show": [
+      {"type": ["2 3", "3 2", "1 2 3", "4 5 6", "7 8", "9 10", "11 12"]}
+    ],
+    "check": [
+      {"type": ["2 2", "3 1"], "expect": "cannot be multiplied"},
+      {"type": ["1 1", "1 1", "5", "6"], "expect": "30"},
+      {"type": ["6 1", "1 1"], "expect": "cannot be multiplied"}
+    ]
+  },
+  "Functions/GCD.C": {
+    "show": [
+      {"type": ["12 18"]}
+    ],
+    "check": [
+      {"type": ["17 5"], "expect": "LCM = 85"},
+      {"type": ["7 7"], "expect": "GCD = 7"},
+      {"type": ["0 5"], "expect": "greater than 0"},
+      {"type": ["100000 75000"], "expect": "LCM = 300000"}
+    ]
+  },
+  "Functions/HANOI.C": {
+    "show": [
+      {"type": ["3"]}
+    ],
+    "check": [
+      {"type": ["1"], "expect": "Moves: 1"},
+      {"type": ["4"], "expect": "Moves: 15"},
+      {"type": ["0"], "expect": "1 to 10"},
+      {"type": ["10"], "expect": "Moves: 1023"}
+    ]
+  },
+  "String/CAnag.c": {
+    "show": [
+      {"type": ["listen", "silent"]},
+      {"type": ["Dormitory", "Dirty room"]}
+    ],
+    "check": [
+      {"type": ["abc", "abd"], "expect": "are not anagrams"},
+      {"type": ["aab", "abb"], "expect": "are not anagrams"},
+      {"type": ["ab", "abc"], "expect": "are not anagrams"}
+    ]
+  },
+  "String/Freq.c": {
+    "show": [
+      {"type": ["Hello World"]}
+    ]
+  },
+  "String/InSub.C": {
+    "show": [
+      {"type": ["I like games", "video ", "8"]}
+    ],
+    "check": [
+      {"type": ["abc", "X", "1"], "expect": "Result: Xabc"},
+      {"type": ["abc", "X", "4"], "expect": "Result: abcX"},
+      {"type": ["abc", "X", "5"], "expect": "no such position"},
+      {"type": ["abc", "X", "0"], "expect": "no such position"}
+    ]
+  },
+  "String/OuSub.c": {
+    "show": [
+      {"type": ["developerinsider", "10 7"]}
+    ],
+    "check": [
+      {"type": ["abc", "2 50"], "expect": "Substring: bc"},
+      {"type": ["abc", "4 1"], "expect": "no such part"},
+      {"type": ["abc", "0 1"], "expect": "no such part"}
+    ]
+  },
+  "String/SubOO.C": {
+    "show": [
+      {"type": ["developer", "dvlpr"]},
+      {"type": ["cat", "act"]}
+    ],
+    "check": [
+      {"type": ["abc", ""], "expect": "Yes"},
+      {"type": ["abc", "abcd"], "expect": "No"},
+      {"type": ["abc", "abc"], "expect": "Yes"}
+    ]
+  },
+  "String/VOWEL.c": {
+    "show": [
+      {"type": ["Developer Insider"]}
+    ],
+    "check": [
+      {"type": ["aeiou AEIOU"], "expect": "Without vowels:"},
+      {"type": ["rhythm"], "expect": "rhythm"}
+    ]
+  },
+  "String/STRPAL.C": {
+    "show": [
+      {"type": ["A man, a plan, a canal: Panama"]},
+      {"type": ["Turbo"]}
+    ],
+    "check": [
+      {"type": ["a"], "expect": "is a palindrome"},
+      {"type": ["abca"], "expect": "is not"},
+      {"type": ["1221"], "expect": "is a palindrome"}
+    ]
+  },
+  "Pointer/CallRf.c": {
+    "show": [
+      {"type": ["30000 10000"]}
+    ],
+    "check": [
+      {"type": ["-5 5"], "expect": "= 0"}
+    ]
+  },
+  "Pointer/MLPtr.c": {
+    "show": [
+      {}
+    ]
+  },
+  "Pointer/SAUP.C": {
+    "show": [
+      {"type": ["1 2 3 4 5 6 7 8 9 10"]}
+    ],
+    "check": [
+      {"type": ["30000 30000 30000 30000 30000 30000 30000 30000 30000 30000"], "expect": "Sum = 300000"}
+    ]
+  },
+  "Pointer/PTRSWAP.C": {
+    "show": [
+      {"type": ["5 9"]}
+    ]
+  },
+  "Stucture/SizeS.c": {
+    "show": [
+      {}
+    ]
+  },
+  "Stucture/StUni.c": {
+    "show": [
+      {"type": ["s", "Asha 7 82.5"]},
+      {"type": ["t", "Meera Physics"]}
+    ]
+  },
+  "Stucture/USize.c": {
+    "show": [
+      {}
+    ]
+  },
+  "Stucture/LINKLST.C": {
+    "show": [
+      {"type": ["10 20 30 40 0", "30"]}
+    ],
+    "check": [
+      {"type": ["5 6 0", "5"], "expect": "6 -> NULL"},
+      {"type": ["5 6 0", "6"], "expect": "5 -> NULL"},
+      {"type": ["5 0", "9"], "expect": "not in the list"},
+      {"type": ["0", "1"], "expect": "not in the list"}
+    ]
+  },
+  "FileHandling/Rstic.c": {
+    "files": {"EMP.TXT": "Name   : Asha\r\nAge    : 25\r\nSalary : 25000.00\r\n"},
+    "show": [
+      {"type": ["EMP.TXT"]},
+      {"type": ["NOFILE.TXT"]}
+    ]
+  },
+  "FileHandling/WStic.c": {
+    "show": [
+      {}
+    ]
+  },
+  "FileHandling/FCOPY.C": {
+    "files": {"EMP.TXT": "Name   : Asha\r\nAge    : 25\r\nSalary : 25000.00\r\n", "OLD.TXT": "keep"},
+    "show": [
+      {"type": ["EMP.TXT", "COPY.TXT"]}
+    ],
+    "check": [
+      {"type": ["EMP.TXT", "OLD.TXT"], "expect": "exists already"},
+      {"type": ["EMP.TXT", "EMP.TXT"], "expect": "exists already"},
+      {"type": ["NO.TXT", "X.TXT"], "expect": "Cannot open"}
+    ]
+  },
+  "Others/Frmt.c": {
+    "show": [
+      {}
+    ]
+  },
+  "Others/DisC.c": {
+    "show": [],
+    "check": [
+      {"expect": "#include <stdio.h>"}
+    ]
+  },
+  "Others/CONST.C": {
+    "show": [
+      {}
+    ]
+  },
+  "Others/PrePr.c": {
+    "show": [
+      {"type": ["5"]}
+    ]
+  },
+  "Others/Swap.c": {
+    "show": [
+      {"type": ["23 34"]}
+    ],
+    "check": [
+      {"type": ["7 7"], "expect": "a = 7, b = 7"},
+      {"type": ["-3 9"], "expect": "a = 9, b = -3"}
+    ]
+  },
+  "CommandLineArgs/ARGS.C": {
+    "show": [
+      {"args": "10 20 30"},
+      {}
+    ],
+    "check": [
+      {"args": "100000 -1", "expect": "Sum = 99999"}
+    ]
+  },
+  "Interview/Get1.c": {
+    "show": [
+      {"type": ["3", "82", "1", "67"]}
+    ],
+    "check": [
+      {"type": ["4", "7", "10", "19", "1112"], "expect": "Number 1: 7\nNO\nNumber 2: 10\nYES\nNumber 3: 19\nYES\nNumber 4: 1112\nNO"},
+      {"type": ["1", "999999999"], "expect": "\nNO"}
+    ]
+  },
+  "Project/CBS.C": {
+    "show": [
+      {"steps": ["1", "Asha Verma", "98765 43210", "@photo", "@key", "2", "1", "1500.50", "@photo", "@key", "5", "@photo", "@key", "6"]}
+    ],
+    "check": [
+      {"steps": ["5", "@photo", "@key", "6"], "expect": "No.  Name"},
+      {"steps": ["1", "Ravi", "12345", "@key", "3", "1", "75", "@photo", "@key", "6"], "expect": "Balance: -75.00 (paid too much)"},
+      {"steps": ["4", "7", "@photo", "@key", "6"], "expect": "There is no such customer."},
+      {"steps": ["1", "Ravi", "12345", "@key", "2", "1", "-5", "@photo", "@key", "6"], "expect": "Please enter an amount above 0."}
+    ]
+  },
+  "Graphics/Line.c": {
+    "show": [
+      {"steps": ["@idle", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/COUNTD.C": {
+    "show": [
+      {"steps": ["@wait 20", "@photo", "@idle", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/MCAR.C": {
+    "show": [
+      {"steps": ["@wait 40", "@photo", "@idle", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/PMBG.C": {
+    "show": [
+      {"steps": ["@wait 12", "@photo", "@mouse 130 165", "@wait 6", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/SFA.C": {
+    "show": [
+      {"steps": ["@wait 20", "@photo", "@wait 12", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/TTS.C": {
+    "show": [
+      {"steps": ["@wait 14", "@photo", "@wait 54", "@photo", "@wait 20", "@photo", "@key"]}
+    ]
+  }
+}

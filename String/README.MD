@@ -1,8 +1,13 @@
-* CAnag.c - Check whether two strings are anagrams or not
-* InSub.C -  Insert substring into a string
-* OuSub.c - Substring from a position to length
-* OubOO.C - check if a string is a subsequence of another string
-* VOWEL.c - Delete vowels from a string
-* Freq.c -  Find a frequenct of character in string
-    * [Open in Turbo C++]()
-    * [Post]()
+# Strings
+
+| Program | What it does | | |
+|---|---|---|---|
+| [Freq.c](Freq.c) | Find out how often each letter appears in a text. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/String/Freq.c?raw=true~FREQ.C) | [Explanation](https://developerinsider.co/find-a-frequenct-of-character-in-string-c-language-programming/) |
+| [VOWEL.c](VOWEL.c) | Delete a, e, i, o and u from a text without a second array. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/String/VOWEL.c?raw=true~VOWEL.C) | [Explanation](https://developerinsider.co/delete-vowels-from-a-string-c-language-programming/) |
+| [OuSub.c](OuSub.c) | Take a part out of a text, from a position with a given length. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/String/OuSub.c?raw=true~OUSUB.C) | [Explanation](https://developerinsider.co/substring-from-a-position-to-length-c-language-programming/) |
+| [InSub.C](InSub.C) | Put a new text into the middle of an old one. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/String/InSub.C?raw=true~INSUB.C) | [Explanation](https://developerinsider.co/insert-substring-into-a-string-c-language-programming/) |
+| [STRPAL.C](STRPAL.C) | Check whether a text reads the same from both sides. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/String/STRPAL.C?raw=true~STRPAL.C) | [Explanation](https://developerinsider.co/palindrome-string-c-program/) |
+| [CAnag.c](CAnag.c) | Check whether two words are made of the same letters. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/String/CAnag.c?raw=true~CANAG.C) | [Explanation](https://developerinsider.co/check-whether-two-strings-are-anagrams-or-not-c-language-programming/) |
+| [SubOO.C](SubOO.C) | Find out whether all letters of a short text appear in a long one, in the same order. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/String/SubOO.C?raw=true~SUBOO.C) | [Explanation](https://developerinsider.co/check-if-a-string-is-a-subsequence-of-another-string-c-language-programming/) |
+
+[All topics](../README.md)

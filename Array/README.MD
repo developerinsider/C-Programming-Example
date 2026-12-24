@@ -1,8 +1,17 @@
-* 2L2S.c - Accept a list of data items and find the second largest and second smallest elements in it.
-* CpyAr.c - Copy element of one array into another
-* Cycle.c -  Cyclically permute the elements of an array
-* DDub.c - Delete duplicate elements in an array
-* DelSp - Delete the specified integer from the list.
-* FINDU.C - Find unique element in two arrays
-* MiLco.C - Minimum element locationin array
-* Swap.C - accept an array of 10 elements and swap 3rd element with 4th element using pointers.
+# Arrays
+
+| Program | What it does | | |
+|---|---|---|---|
+| [CpyAr.c](CpyAr.c) | Copy all elements of one array into another with a loop. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Array/CpyAr.c?raw=true~CPYAR.C) | [Explanation](https://developerinsider.co/copy-element-of-one-array-into-another-c-language-programming/) |
+| [MiLoc.C](MiLoc.C) | Find the smallest number in an array and its position. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Array/MiLoc.C?raw=true~MILOC.C) | [Explanation](https://developerinsider.co/minimum-element-location-in-array-c-language-programming/) |
+| [2L2S.c](2L2S.c) | Sort a list, find the second largest and second smallest number and look for their average. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Array/2L2S.c?raw=true~2L2S.C) | [Explanation](https://developerinsider.co/accept-a-list-of-data-items-and-find-the-second-largest-and-second-smallest-elements-in-it-c-language-programming/) |
+| [Swap.c](Swap.c) | Read 10 numbers and swap the 3rd with the 4th. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Array/Swap.c?raw=true~SWAP.C) | [Explanation](https://developerinsider.co/accept-an-array-of-10-elements-and-swap-3rd-element-with-4th-element-using-pointers-c-language-programming/) |
+| [Cycle.c](Cycle.c) | Move every element one place to the left and the first one to the end. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Array/Cycle.c?raw=true~CYCLE.C) | [Explanation](https://developerinsider.co/cyclically-permute-the-elements-of-an-array-c-language-programming/) |
+| [DelSp.c](DelSp.c) | Remove a number from a list, also when it appears more than once. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Array/DelSp.c?raw=true~DELSP.C) | [Explanation](https://developerinsider.co/delete-the-specified-integer-from-the-list-c-language-programming/) |
+| [DDub.c](DDub.c) | Keep only the first copy of every number. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Array/DDub.c?raw=true~DDUB.C) | [Explanation](https://developerinsider.co/delete-duplicate-elements-in-an-array-c-language-programming/) |
+| [FINDU.C](FINDU.C) | Print the numbers that are in only one of two arrays. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Array/FINDU.C?raw=true~FINDU.C) | [Explanation](https://developerinsider.co/find-unique-element-in-two-arrays-c-language-programming/) |
+| [BUBBLE.C](BUBBLE.C) | Sort numbers by swapping neighbors, and watch every pass. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Array/BUBBLE.C?raw=true~BUBBLE.C) | [Explanation](https://developerinsider.co/bubble-sort-c-program/) |
+| [BINSRCH.C](BINSRCH.C) | Find a number in a sorted array in a few steps. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Array/BINSRCH.C?raw=true~BINSRCH.C) | [Explanation](https://developerinsider.co/binary-search-c-program/) |
+| [MATMUL.C](MATMUL.C) | Multiply two matrices with three nested loops. | [Open in Turbo C++](https://developerinsider.co/runturbocpp/?run=turbocpp:~developerinsider.co~https://github.com/developerinsider/C-Programming-Example/blob/master/Array/MATMUL.C?raw=true~MATMUL.C) | [Explanation](https://developerinsider.co/matrix-multiplication-c-program/) |
+
+[All topics](../README.md)
