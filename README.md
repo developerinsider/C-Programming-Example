@@ -1,10 +1,11 @@
-```
-████▄░░████░██░░░██░████░██░░░░▄███▄░░████▄░████░████▄░░░░██░██▄░██░▄███▄░██░████▄░░████░████▄
-██░▀██░██▄░░██▄░▄██░██▄░░██░░░██▀░▀██░██░██░██▄░░██░██░░░░██░███▄██░▀█▄▀▀░██░██░▀██░██▄░░██░██
-██░▄██░██▀░░░██▄██░░██▀░░██░░░██▄░▄██░████▀░██▀░░████▀░░░░██░██▀███░▄▄▀█▄░██░██░▄██░██▀░░████▀
-████▀░░████░░░███░░░████░████░░▀███▀░░██░░░░████░██░██░░░░██░██░░██░▀███▀░██░████▀░░████░██░██
-```
-# C Programming Examples
+<h1>
+  <a href="https://developerinsider.co/c-programming-language-example-by-topics/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/developerinsider/C-Programming-Example/HEAD/.github/banner-dark.png">
+      <img alt="C Programming Examples" src="https://raw.githubusercontent.com/developerinsider/C-Programming-Example/HEAD/.github/banner-light.png">
+    </picture>
+  </a>
+</h1>
 
 74 small C programs for beginners. Each one is explained in simple words on [developerinsider.co](https://developerinsider.co/c-programming-language-example-by-topics/), and all of them were compiled and run in Turbo C++ 3.0.
 
