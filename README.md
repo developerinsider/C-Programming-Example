@@ -7,20 +7,20 @@
   </a>
 </h1>
 
-84 small C programs for beginners. Each one is explained in simple words on [developerinsider.co](https://developerinsider.co/c-programming-language-example-by-topics/), and all of them were compiled and run in Turbo C++ 3.0.
+130 small C programs for beginners. Each one is explained in simple words on [developerinsider.co](https://developerinsider.co/c-programming-language-example-by-topics/), and all of them were compiled and run in Turbo C++ 3.0.
 
 | Topic | Programs |
 |---|---|
-| [First programs](Introduction/README.MD) | 6 |
-| [Decisions with if and switch](If-else-switch/README.MD) | 9 |
-| [Loops](Loops/README.MD) | 12 |
-| [Functions and recursion](Functions/README.MD) | 3 |
-| [Arrays](Array/README.MD) | 11 |
-| [Strings](String/README.MD) | 7 |
-| [Pointers](Pointer/README.MD) | 4 |
-| [Structures and unions](Stucture/README.MD) | 4 |
+| [First programs](Introduction/README.MD) | 10 |
+| [Decisions with if and switch](If-else-switch/README.MD) | 13 |
+| [Loops](Loops/README.MD) | 21 |
+| [Functions and recursion](Functions/README.MD) | 4 |
+| [Arrays](Array/README.MD) | 19 |
+| [Strings](String/README.MD) | 10 |
+| [Pointers](Pointer/README.MD) | 5 |
+| [Structures and unions](Stucture/README.MD) | 8 |
 | [Files](FileHandling/README.MD) | 3 |
-| [Graphics](Graphics/README.MD) | 16 |
+| [Graphics](Graphics/README.MD) | 28 |
 | [Command line arguments](CommandLineArgs/README.MD) | 1 |
 | [More programs](Others/README.MD) | 6 |
 | [Interview problem](Interview/README.MD) | 1 |

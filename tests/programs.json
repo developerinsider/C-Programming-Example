@@ -683,5 +683,559 @@
     "show": [
       {"steps": ["@wait 20", "@down", "@wait 14", "@photo", "@left", "@wait 12", "@up", "@idle", "@photo", "@key"]}
     ]
+  },
+  "Graphics/BEZIER.C": {
+    "show": [
+      {"steps": ["@wait 40", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/BOUNDARY.C": {
+    "show": [
+      {"steps": ["@idle", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/BRESCIRC.C": {
+    "show": [
+      {"steps": ["@idle", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/BRESLINE.C": {
+    "show": [
+      {"steps": ["3 5", "26 18", "@idle", "@photo", "@key"]}
+    ],
+    "check": [
+      {"type": ["3 5", "-1 18"], "expect": "only numbers from 0 to 29"}
+    ]
+  },
+  "Graphics/COHEN.C": {
+    "show": [
+      {"steps": ["@idle", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/DDA.C": {
+    "show": [
+      {"steps": ["3 5", "26 18", "@idle", "@photo", "@key"]}
+    ],
+    "check": [
+      {"type": ["3 5", "30 18"], "expect": "only numbers from 0 to 29"}
+    ]
+  },
+  "Graphics/FLOOD.C": {
+    "show": [
+      {"steps": ["@idle", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/MIDCIRC.C": {
+    "show": [
+      {"steps": ["12", "@idle", "@photo", "@key"]}
+    ],
+    "check": [
+      {"type": ["15"], "expect": "a number from 1 to 14"}
+    ]
+  },
+  "Graphics/ELLIPSE.C": {
+    "show": [
+      {"steps": ["14", "9", "@idle", "@photo", "@key"]}
+    ],
+    "check": [
+      {"type": ["14", "1"], "expect": "too small or too large"}
+    ]
+  },
+  "Graphics/SCANFILL.C": {
+    "show": [
+      {"steps": ["@idle", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/HODGMAN.C": {
+    "show": [
+      {"steps": ["@idle", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/TRANS2D.C": {
+    "show": [
+      {"steps": ["@wait 30", "@photo", "@wait 60", "@photo", "@key"]}
+    ]
+  },
+  "Introduction/TEMPER.C": {
+    "show": [
+      {"type": ["37"]},
+      {"type": ["-40"]}
+    ],
+    "check": [
+      {"type": ["0"], "expect": "0.0 C = 32.0 F"},
+      {"type": ["100"], "expect": "100.0 C = 212.0 F"},
+      {"type": ["36.6"], "expect": "36.6 C = 97.9 F"}
+    ]
+  },
+  "Introduction/INTEREST.C": {
+    "show": [
+      {"type": ["10000", "8", "2"]}
+    ],
+    "check": [
+      {"type": ["2500.50", "7.25", "1.5"], "expect": "Simple interest: 271.93\nTotal amount   : 2772.43"},
+      {"type": ["5000", "0", "3"], "expect": "Simple interest: 0.00"},
+      {"type": ["1000000", "7", "5"], "expect": "Total amount   : 1350000.00"}
+    ]
+  },
+  "Introduction/DIVIDE.C": {
+    "show": [
+      {"type": ["17 5"]},
+      {"type": ["-17 5"]}
+    ],
+    "check": [
+      {"type": ["17 0"], "expect": "cannot divide by 0"},
+      {"type": ["0 5"], "expect": "Quotient : 0\nRemainder: 0"},
+      {"type": ["5 17"], "expect": "Quotient : 0\nRemainder: 5"},
+      {"type": ["17 -5"], "expect": "Quotient : -3\nRemainder: 2"},
+      {"type": ["32767 2"], "expect": "Quotient : 16383\nRemainder: 1"}
+    ]
+  },
+  "Introduction/BYTES.C": {
+    "show": [
+      {}
+    ]
+  },
+  "If-else-switch/EVENODD.C": {
+    "show": [
+      {"type": ["24"]},
+      {"type": ["7"]}
+    ],
+    "check": [
+      {"type": ["0"], "expect": "0 is even"},
+      {"type": ["-7"], "expect": "-7 is odd"},
+      {"type": ["-8"], "expect": "-8 is even"},
+      {"type": ["32767"], "expect": "32767 is odd"},
+      {"type": ["-32768"], "expect": "-32768 is even"}
+    ]
+  },
+  "If-else-switch/SIGN.C": {
+    "show": [
+      {"type": ["-7.5"]},
+      {"type": ["0"]}
+    ],
+    "check": [
+      {"type": ["12"], "expect": "is positive"},
+      {"type": ["0.001"], "expect": "is positive"},
+      {"type": ["-0.5"], "expect": "is negative"},
+      {"type": ["40000"], "expect": "is positive"},
+      {"type": ["-32768"], "expect": "is negative"}
+    ]
+  },
+  "If-else-switch/VOWCON.C": {
+    "show": [
+      {"type": ["E"]},
+      {"type": ["t"]}
+    ],
+    "check": [
+      {"type": ["u"], "expect": "u is a vowel"},
+      {"type": ["A"], "expect": "A is a vowel"},
+      {"type": ["z"], "expect": "z is a consonant"},
+      {"type": ["Z"], "expect": "Z is a consonant"},
+      {"type": ["7"], "expect": "7 is not a letter"},
+      {"type": ["["], "expect": "[ is not a letter"},
+      {"type": ["{"], "expect": "{ is not a letter"},
+      {"type": ["apple"], "expect": "a is a vowel"}
+    ]
+  },
+  "If-else-switch/GRADE.C": {
+    "show": [
+      {"type": ["84"]},
+      {"type": ["35"]}
+    ],
+    "check": [
+      {"type": ["100"], "expect": "Grade: A"},
+      {"type": ["90"], "expect": "Grade: A"},
+      {"type": ["89"], "expect": "Grade: B"},
+      {"type": ["80"], "expect": "Grade: B"},
+      {"type": ["79"], "expect": "Grade: C"},
+      {"type": ["70"], "expect": "Grade: C"},
+      {"type": ["69"], "expect": "Grade: D"},
+      {"type": ["60"], "expect": "Grade: D"},
+      {"type": ["59"], "expect": "Grade: E"},
+      {"type": ["40"], "expect": "Grade: E"},
+      {"type": ["39"], "expect": "Grade: F"},
+      {"type": ["0"], "expect": "Grade: F"},
+      {"type": ["89.5"], "expect": "Grade: B"},
+      {"type": ["-1"], "expect": "Please enter 0 to 100"},
+      {"type": ["101"], "expect": "Please enter 0 to 100"}
+    ]
+  },
+  "Loops/SUMN.C": {
+    "show": [
+      {"type": ["100"]}
+    ],
+    "check": [
+      {"type": ["1"], "expect": "Loop   : 1\nFormula: 1"},
+      {"type": ["256"], "expect": "Loop   : 32896\nFormula: 32896"},
+      {"type": ["46340"], "expect": "Loop   : 1073720970\nFormula: 1073720970"},
+      {"type": ["46341"], "expect": "Please enter 1 to 46340"},
+      {"type": ["0"], "expect": "Please enter 1 to 46340"},
+      {"type": ["-5"], "expect": "Please enter 1 to 46340"}
+    ]
+  },
+  "Loops/TABLE.C": {
+    "show": [
+      {"type": ["12"]}
+    ],
+    "check": [
+      {"type": ["7"], "expect": "7 x  1 =   7"},
+      {"type": ["0"], "expect": "0 x 10 =   0"},
+      {"type": ["-3"], "expect": "-3 x 10 = -30"},
+      {"type": ["5000"], "expect": "5000 x  7 = 35000"},
+      {"type": ["214748364"], "expect": "x 10 = 2147483640"}
+    ]
+  },
+  "Loops/REVERSE.C": {
+    "show": [
+      {"type": ["12345"]},
+      {"type": ["120"]}
+    ],
+    "check": [
+      {"type": ["0"], "expect": "Reversed number: 0"},
+      {"type": ["-123"], "expect": "Reversed number: -321"},
+      {"type": ["999999999"], "expect": "Reversed number: 999999999"},
+      {"type": ["123456789"], "expect": "Reversed number: 987654321"},
+      {"type": ["1000000000"], "expect": "Please enter"},
+      {"type": ["-1000000000"], "expect": "Please enter"}
+    ]
+  },
+  "Loops/SUMDIGIT.C": {
+    "show": [
+      {"type": ["1729"]},
+      {"type": ["-45"]}
+    ],
+    "check": [
+      {"type": ["0"], "expect": "Sum of the digits: 0"},
+      {"type": ["100"], "expect": "Sum of the digits: 1"},
+      {"type": ["729"], "expect": "Sum of the digits: 18"},
+      {"type": ["999999999"], "expect": "Sum of the digits: 81"},
+      {"type": ["-999999999"], "expect": "Sum of the digits: 81"},
+      {"type": ["1000000000"], "expect": "Please enter"}
+    ]
+  },
+  "Loops/ARMSTR.C": {
+    "show": [
+      {"type": ["153"]},
+      {"type": ["123"]}
+    ],
+    "check": [
+      {"type": ["9474"], "expect": "9474 is an Armstrong"},
+      {"type": ["1634"], "expect": "1634 is an Armstrong"},
+      {"type": ["0"], "expect": "0 is an Armstrong"},
+      {"type": ["9"], "expect": "9 is an Armstrong"},
+      {"type": ["10"], "expect": "10 is not"},
+      {"type": ["200"], "expect": "200 is not"},
+      {"type": ["24678050"], "expect": "24678050 is an Armstrong"},
+      {"type": ["99999999"], "expect": "99999999 is not"},
+      {"type": ["-153"], "expect": "Please enter 0 to"},
+      {"type": ["100000000"], "expect": "Please enter 0 to"}
+    ]
+  },
+  "Loops/TRIANGLE.C": {
+    "show": [
+      {"type": ["5"]}
+    ],
+    "check": [
+      {"type": ["1"], "expect": "? 1\n*"},
+      {"type": ["20"], "expect": "? 20\n*\n* *\n"},
+      {"type": ["20"], "expect": "* * * * * * * * * * * * * * * * * * * *"},
+      {"type": ["0"], "expect": "Please enter 1 to 20"},
+      {"type": ["21"], "expect": "Please enter 1 to 20"}
+    ]
+  },
+  "Loops/PYRAMID.C": {
+    "show": [
+      {"type": ["5"]}
+    ],
+    "check": [
+      {"type": ["1"], "expect": "? 1\n*"},
+      {"type": ["20"], "expect": "? 20\n                   *\n"},
+      {"type": ["20"], "expect": "\n***************************************"},
+      {"type": ["0"], "expect": "Please enter 1 to 20"},
+      {"type": ["21"], "expect": "Please enter 1 to 20"}
+    ]
+  },
+  "Loops/FLOYD.C": {
+    "show": [
+      {"type": ["5"]}
+    ],
+    "check": [
+      {"type": ["1"], "expect": "? 1\n   1"},
+      {"type": ["15"], "expect": "? 15\n   1\n   2   3\n"},
+      {"type": ["15"], "expect": "\n 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120"},
+      {"type": ["0"], "expect": "Please enter 1 to 15"},
+      {"type": ["16"], "expect": "Please enter 1 to 15"}
+    ]
+  },
+  "Loops/PASCAL.C": {
+    "show": [
+      {"type": ["6"]}
+    ],
+    "check": [
+      {"type": ["1"], "expect": "? 1\n   1"},
+      {"type": ["13"], "expect": "? 13\n                           1\n"},
+      {"type": ["13"], "expect": "\n   1  12  66 220 495 792 924 792 495 220  66  12   1"},
+      {"type": ["0"], "expect": "Please enter 1 to 13"},
+      {"type": ["14"], "expect": "Please enter 1 to 13"}
+    ]
+  },
+  "Array/AVERAGE.C": {
+    "show": [
+      {"type": ["6", "45 78 62 90 55 71"]}
+    ],
+    "check": [
+      {"type": ["1", "7"], "expect": "Average: 7.00"},
+      {"type": ["4", "5 5 5 5"], "expect": "above the average: 0"},
+      {"type": ["3", "30000 30000 30000"], "expect": "Sum: 90000"},
+      {"type": ["2", "-5 5"], "expect": "Average: 0.00"},
+      {"type": ["2", "-32768 -32768"], "expect": "Average: -32768.00"},
+      {"type": ["30", "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30"], "expect": "Average: 15.50"},
+      {"type": ["0"], "expect": "Please enter 1 to 30"},
+      {"type": ["31"], "expect": "Please enter 1 to 30"}
+    ]
+  },
+  "Array/REVARRAY.C": {
+    "show": [
+      {"type": ["6", "5 12 7 30 18 2"]}
+    ],
+    "check": [
+      {"type": ["1", "7"], "expect": "Reversed: 7"},
+      {"type": ["5", "1 2 3 4 5"], "expect": "Reversed: 5 4 3 2 1"},
+      {"type": ["2", "-1 1"], "expect": "Reversed: 1 -1"},
+      {"type": ["30", "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30"], "expect": "Reversed: 30 29 28"},
+      {"type": ["0"], "expect": "Please enter 1 to 30"},
+      {"type": ["31"], "expect": "Please enter 1 to 30"}
+    ]
+  },
+  "Array/TRANSP.C": {
+    "show": [
+      {"type": ["2 3", "1 2 3", "4 5 6"]}
+    ],
+    "check": [
+      {"type": ["1 3", "7 8 9"], "expect": "Transpose:\n      7\n      8\n      9"},
+      {"type": ["3 1", "7", "8", "9"], "expect": "Transpose:\n      7      8      9"},
+      {"type": ["2 2", "1 2", "3 4"], "expect": "Transpose:\n      1      3\n      2      4"},
+      {"type": ["1 1", "5"], "expect": "Transpose:\n      5"},
+      {"type": ["2 1", "-32768", "-32768"], "expect": " -32768 -32768"},
+      {"type": ["8 8", "1 2 3 4 5 6 7 8", "1 2 3 4 5 6 7 8", "1 2 3 4 5 6 7 8", "1 2 3 4 5 6 7 8", "1 2 3 4 5 6 7 8", "1 2 3 4 5 6 7 8", "1 2 3 4 5 6 7 8", "1 2 3 4 5 6 7 8"], "expect": "Rows and columns (1 to 8): 8 8"},
+      {"type": ["0 3"], "expect": "from 1 to 8"},
+      {"type": ["2 9"], "expect": "from 1 to 8"}
+    ]
+  },
+  "Array/LINEAR.C": {
+    "show": [
+      {"type": ["6", "27 4 63 15 8 31", "15"]},
+      {"type": ["6", "27 4 63 15 8 31", "20"]}
+    ],
+    "check": [
+      {"type": ["1", "5", "5"], "expect": "Found 5 at index 0"},
+      {"type": ["1", "5", "6"], "expect": "6 is not in the array"},
+      {"type": ["4", "7 9 9 9", "9"], "expect": "at index 1"},
+      {"type": ["3", "-1 0 1", "1"], "expect": "It is number 3"},
+      {"type": ["0"], "expect": "Please enter 1 to 30"},
+      {"type": ["31"], "expect": "Please enter 1 to 30"}
+    ]
+  },
+  "Array/SELECT.C": {
+    "show": [
+      {"type": ["8", "45 12 78 3 56 23 9 34"]}
+    ],
+    "check": [
+      {"type": ["1", "5"], "expect": "Sorted: 5"},
+      {"type": ["2", "2 1"], "expect": "Sorted: 1 2"},
+      {"type": ["5", "1 2 3 4 5"], "expect": "Sorted: 1 2 3 4 5"},
+      {"type": ["5", "5 4 3 2 1"], "expect": "Sorted: 1 2 3 4 5"},
+      {"type": ["5", "-3 5 0 -3 2"], "expect": "Sorted: -3 -3 0 2 5"},
+      {"type": ["4", "7 7 7 7"], "expect": "Sorted: 7 7 7 7"},
+      {"type": ["15", "15 14 13 12 11 10 9 8 7 6 5 4 3 2 1"], "expect": "How many numbers (1 to 15)? 15\nEnter 15 numbers: 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1"},
+      {"type": ["3", "2 3 1"], "expect": "Pass 1: 1 | 3 2\nPass 2: 1 2 | 3"},
+      {"type": ["0"], "expect": "Please enter 1 to 15"},
+      {"type": ["16"], "expect": "Please enter 1 to 15"}
+    ]
+  },
+  "Array/INSERT.C": {
+    "show": [
+      {"type": ["8", "45 12 78 3 56 23 9 34"]}
+    ],
+    "check": [
+      {"type": ["1", "5"], "expect": "Sorted: 5"},
+      {"type": ["2", "2 1"], "expect": "Sorted: 1 2"},
+      {"type": ["5", "1 2 3 4 5"], "expect": "Sorted: 1 2 3 4 5"},
+      {"type": ["5", "5 4 3 2 1"], "expect": "Sorted: 1 2 3 4 5"},
+      {"type": ["5", "-3 5 0 -3 2"], "expect": "Sorted: -3 -3 0 2 5"},
+      {"type": ["4", "7 7 7 7"], "expect": "Sorted: 7 7 7 7"},
+      {"type": ["15", "15 14 13 12 11 10 9 8 7 6 5 4 3 2 1"], "expect": "How many numbers (1 to 15)? 15\nEnter 15 numbers: 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1"},
+      {"type": ["3", "2 3 1"], "expect": "Insert 3: 2 3 | 1\nInsert 1: 1 2 3"},
+      {"type": ["0"], "expect": "Please enter 1 to 15"},
+      {"type": ["16"], "expect": "Please enter 1 to 15"}
+    ]
+  },
+  "Array/QUICK.C": {
+    "show": [
+      {"type": ["8", "45 12 78 3 56 23 9 34"]}
+    ],
+    "check": [
+      {"type": ["1", "5"], "expect": "Sorted: 5"},
+      {"type": ["2", "2 1"], "expect": "Sorted: 1 2"},
+      {"type": ["5", "1 2 3 4 5"], "expect": "Sorted: 1 2 3 4 5"},
+      {"type": ["5", "5 4 3 2 1"], "expect": "Sorted: 1 2 3 4 5"},
+      {"type": ["5", "-3 5 0 -3 2"], "expect": "Sorted: -3 -3 0 2 5"},
+      {"type": ["4", "7 7 7 7"], "expect": "Sorted: 7 7 7 7"},
+      {"type": ["15", "15 14 13 12 11 10 9 8 7 6 5 4 3 2 1"], "expect": "How many numbers (1 to 15)? 15\nEnter 15 numbers: 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1"},
+      {"type": ["3", "1 3 2"], "expect": "  1 [ 2]  3"},
+      {"type": ["0"], "expect": "Please enter 1 to 15"},
+      {"type": ["16"], "expect": "Please enter 1 to 15"}
+    ]
+  },
+  "Array/MERGE.C": {
+    "show": [
+      {"type": ["8", "45 12 78 3 56 23 9 34"]}
+    ],
+    "check": [
+      {"type": ["1", "5"], "expect": "Sorted: 5"},
+      {"type": ["2", "2 1"], "expect": "Sorted: 1 2"},
+      {"type": ["5", "1 2 3 4 5"], "expect": "Sorted: 1 2 3 4 5"},
+      {"type": ["5", "5 4 3 2 1"], "expect": "Sorted: 1 2 3 4 5"},
+      {"type": ["5", "-3 5 0 -3 2"], "expect": "Sorted: -3 -3 0 2 5"},
+      {"type": ["4", "7 7 7 7"], "expect": "Sorted: 7 7 7 7"},
+      {"type": ["15", "15 14 13 12 11 10 9 8 7 6 5 4 3 2 1"], "expect": "How many numbers (1 to 15)? 15\nEnter 15 numbers: 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1"},
+      {"type": ["3", "3 2 1"], "expect": "   2   3\n   1   2   3"},
+      {"type": ["0"], "expect": "Please enter 1 to 15"},
+      {"type": ["16"], "expect": "Please enter 1 to 15"}
+    ]
+  },
+  "String/REVTEXT.C": {
+    "show": [
+      {"type": ["Turbo C++ is fun"]}
+    ],
+    "check": [
+      {"type": ["a"], "expect": "Reversed: a"},
+      {"type": ["ab"], "expect": "Reversed: ba"},
+      {"type": ["Hello"], "expect": "Reversed: olleH"},
+      {"type": ["level"], "expect": "Reversed: level"},
+      {"type": [""], "expect": "Reversed:"}
+    ]
+  },
+  "String/VOWELS.C": {
+    "show": [
+      {"type": ["Learn C in 30 days!"]}
+    ],
+    "check": [
+      {"type": ["AEIOU aeiou"], "expect": "Vowels: 10\nConsonants: 0\nOther characters: 1"},
+      {"type": ["Rhythm"], "expect": "Vowels: 0\nConsonants: 6"},
+      {"type": ["2026"], "expect": "Vowels: 0\nConsonants: 0\nOther characters: 4"},
+      {"type": [""], "expect": "Vowels: 0\nConsonants: 0\nOther characters: 0"}
+    ]
+  },
+  "String/WORDS.C": {
+    "show": [
+      {"type": ["Learn  to   code in C"]}
+    ],
+    "check": [
+      {"type": ["one"], "expect": "Number of words: 1"},
+      {"type": ["  two words  "], "expect": "Number of words: 2"},
+      {"type": ["a b c d e f g"], "expect": "Number of words: 7"},
+      {"type": ["a\tb"], "expect": "Number of words: 2"},
+      {"type": ["     "], "expect": "Number of words: 0"},
+      {"type": [""], "expect": "Number of words: 0"}
+    ]
+  },
+  "Functions/POWER.C": {
+    "show": [
+      {"type": ["5", "3"]},
+      {"type": ["2", "-3"]}
+    ],
+    "check": [
+      {"type": ["2", "10"], "expect": "Result: 1024"},
+      {"type": ["2", "30"], "expect": "Result: 1073741824"},
+      {"type": ["7", "0"], "expect": "Result: 1"},
+      {"type": ["0", "5"], "expect": "Result: 0"},
+      {"type": ["1.5", "3"], "expect": "Result: 3.375"},
+      {"type": ["-2", "3"], "expect": "Result: -8"},
+      {"type": ["-2", "-1"], "expect": "Result: -0.5"},
+      {"type": ["1", "100"], "expect": "Result: 1"},
+      {"type": ["2", "-100"], "expect": "Result: 7.888609052e-31"},
+      {"type": ["0", "-1"], "expect": "0 has no negative powers"},
+      {"type": ["2", "101"], "expect": "from -100 to 100"},
+      {"type": ["2", "-101"], "expect": "from -100 to 100"}
+    ]
+  },
+  "Pointer/DYNARRAY.C": {
+    "show": [
+      {"type": ["5", "12 45 7 30 21"]},
+      {"type": ["32000"]}
+    ],
+    "check": [
+      {"type": ["1", "-9"], "expect": "Largest number: -9"},
+      {"type": ["3", "8 8 8"], "expect": "Largest number: 8"},
+      {"type": ["32767"], "expect": "Not enough memory for 32767 numbers"},
+      {"type": ["0"], "expect": "Please enter 1 or more"},
+      {"type": ["-5"], "expect": "Please enter 1 or more"}
+    ]
+  },
+  "Stucture/STACK.C": {
+    "show": [
+      {"type": ["1", "10", "1", "20", "1", "30", "1", "3", "2", "2", "2", "2", "4"]}
+    ],
+    "check": [
+      {"type": ["2", "4"], "expect": "Underflow: the stack is empty"},
+      {"type": ["3", "4"], "expect": "The stack is empty"},
+      {"type": ["1", "5", "1", "6", "2", "1", "7", "3", "4"], "expect": "From top to bottom: 7 5"},
+      {"type": ["1", "1", "1", "2", "1", "3", "1", "2", "1", "4", "3", "4"], "expect": "From top to bottom: 4 2 1"},
+      {"type": ["9", "4"], "expect": "Please choose 1 to 4"},
+      {"type": ["x"], "expect": "4 Exit: x"}
+    ]
+  },
+  "Stucture/QUEUE.C": {
+    "show": [
+      {"type": ["1", "10", "1", "20", "1", "30", "1", "2", "1", "40", "3", "4"]}
+    ],
+    "check": [
+      {"type": ["2", "4"], "expect": "Underflow: the queue is empty"},
+      {"type": ["3", "4"], "expect": "The queue is empty"},
+      {"type": ["1", "5", "2", "2", "4"], "expect": "Removed: 5\n1 Add  2 Remove  3 Show  4 Exit: 2\nUnderflow"},
+      {"type": ["1", "1", "2", "1", "2", "2", "1", "3", "2", "1", "4", "3", "4"], "expect": "From front to rear: [0] 4"},
+      {"type": ["9", "4"], "expect": "Please choose 1 to 4"},
+      {"type": ["x"], "expect": "4 Exit: x"}
+    ]
+  },
+  "Stucture/BINTREE.C": {
+    "show": [
+      {"type": ["42 17 65 8 23 50 0", "23"]},
+      {"type": ["42 17 65 8 23 50 0", "60"]}
+    ],
+    "check": [
+      {"type": ["0"], "expect": "The tree is empty"},
+      {"type": ["5 0", "5"], "expect": "5 is in the tree"},
+      {"type": ["7 7 7 0", "7"], "expect": "In order: 7\n"},
+      {"type": ["1 2 3 4 0", "4"], "expect": "Path: 1 2 3 4\n4 is in the tree"},
+      {"type": ["-3 4 -8 0", "-9"], "expect": "In order: -8 -3 4\nWhich number do you look for? -9\nPath: -3 -8\n-9 is not"}
+    ]
+  },
+  "Stucture/POSTFIX.C": {
+    "show": [
+      {"type": ["(A+B)*C-D^2"]},
+      {"type": ["A*(B+C"]}
+    ],
+    "check": [
+      {"type": ["A+B*C"], "expect": "Postfix: ABC*+"},
+      {"type": ["A-B-C"], "expect": "Postfix: AB-C-"},
+      {"type": ["A^B^C"], "expect": "Postfix: ABC^^"},
+      {"type": ["A*B^C/D"], "expect": "Postfix: ABC^*D/"},
+      {"type": ["((a+b)*(c-d))/e"], "expect": "Postfix: ab+cd-*e/"},
+      {"type": ["A + B"], "expect": "Postfix: AB+"},
+      {"type": ["7"], "expect": "Postfix: 7"},
+      {"type": ["A+B)*C"], "expect": "Character 4 does not fit: )"},
+      {"type": [")A+B("], "expect": "Character 1 does not fit: )"},
+      {"type": ["()"], "expect": "Character 2 does not fit: )"},
+      {"type": ["A+*B"], "expect": "Character 3 does not fit: *"},
+      {"type": ["12+3"], "expect": "Character 2 does not fit: 2"},
+      {"type": ["A%B"], "expect": "Character 2 does not fit: %"},
+      {"type": ["A+"], "expect": "missing at the end"},
+      {"type": [""], "expect": "missing at the end"},
+      {"type": ["A+B+C+D+E+F+G+H+I+JK"], "expect": "Character 20 does not fit: K"},
+      {"type": ["((((((((((A+B+C)))))"], "expect": "closing bracket is missing"},
+      {"type": ["A+B+C+D+E+F+G+H+I+J+K"], "expect": "at most 20 characters"}
+    ]
   }
 }
