@@ -7,7 +7,7 @@
   </a>
 </h1>
 
-74 small C programs for beginners. Each one is explained in simple words on [developerinsider.co](https://developerinsider.co/c-programming-language-example-by-topics/), and all of them were compiled and run in Turbo C++ 3.0.
+84 small C programs for beginners. Each one is explained in simple words on [developerinsider.co](https://developerinsider.co/c-programming-language-example-by-topics/), and all of them were compiled and run in Turbo C++ 3.0.
 
 | Topic | Programs |
 |---|---|
@@ -20,7 +20,7 @@
 | [Pointers](Pointer/README.MD) | 4 |
 | [Structures and unions](Stucture/README.MD) | 4 |
 | [Files](FileHandling/README.MD) | 3 |
-| [Graphics](Graphics/README.MD) | 6 |
+| [Graphics](Graphics/README.MD) | 16 |
 | [Command line arguments](CommandLineArgs/README.MD) | 1 |
 | [More programs](Others/README.MD) | 6 |
 | [Interview problem](Interview/README.MD) | 1 |
@@ -28,7 +28,7 @@
 
 ## Run a program
 
-- **In Turbo C++:** click **Open in Turbo C++** in the list of a topic. This needs the free [Turbo C++ app](https://developerinsider.co/turbocpp/) for Windows or macOS. Press **Ctrl+F9** to run the program.
+- **In Turbo C++:** click **Open in Turbo C++** in the list of a topic. This needs the free [Turbo C++ app](https://developerinsider.co/turbocpp/) for Windows, macOS, Linux or Android. Press **Ctrl+F9** to run the program.
 - **With GCC or Clang:** delete the lines with `conio.h`, `clrscr()` and `getch()`. The programs in `Graphics` need `graphics.h`, which only Turbo C++ has.
 
 The last comment of each program, **Output**, shows what it really prints in Turbo C++. An `int` has 16 bits there, so some programs print other numbers with a modern compiler.

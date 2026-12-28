@@ -633,5 +633,55 @@
     "show": [
       {"steps": ["@wait 14", "@photo", "@wait 54", "@photo", "@wait 20", "@photo", "@key"]}
     ]
+  },
+  "Graphics/BALL.C": {
+    "show": [
+      {"steps": ["@wait 25", "@photo", "@wait 25", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/CLOCK.C": {
+    "show": [
+      {"steps": ["@wait 30", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/CUBE.C": {
+    "show": [
+      {"steps": ["@wait 20", "@photo", "@wait 20", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/STARS.C": {
+    "show": [
+      {"steps": ["@wait 40", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/FIREWORK.C": {
+    "show": [
+      {"steps": ["@wait 110", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/MATRIX.C": {
+    "show": [
+      {"steps": ["@wait 60", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/SOLAR.C": {
+    "show": [
+      {"steps": ["@wait 40", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/FLAG.C": {
+    "show": [
+      {"steps": ["@wait 20", "@photo", "@wait 8", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/TREE.C": {
+    "show": [
+      {"steps": ["@idle", "@photo", "@key", "@photo", "@esc"]}
+    ]
+  },
+  "Graphics/SNAKE.C": {
+    "show": [
+      {"steps": ["@wait 20", "@down", "@wait 14", "@photo", "@left", "@wait 12", "@up", "@idle", "@photo", "@key"]}
+    ]
   }
 }

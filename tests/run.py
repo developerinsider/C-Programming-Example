@@ -34,6 +34,7 @@ nosound = true
 """
 TYPE, WAIT, PHOTO, IDLE, MOUSE = 1, 2, 3, 4, 5
 ENTER, SPACE = 0x1C0D, 0x3920
+KEYS = {"@esc": 0x011B, "@up": 0x4800, "@down": 0x5000, "@left": 0x4B00, "@right": 0x4D00}
 
 
 def dosbox(drive, commands, limit):
@@ -71,6 +72,8 @@ def script(run):
             codes += [MOUSE, int(numbers[0]), 0, int(numbers[1])]
         elif command == "@key":
             codes += [TYPE, SPACE]
+        elif command in KEYS:
+            codes += [TYPE, KEYS[command]]
         else:
             codes += [IDLE, 0]
             for letter in step:

@@ -1,7 +1,8 @@
 /* KF.C - test bench helper for Turbo C++.
    KF name.KEY   loads a script of keys, waits and photos, stays resident
    KF /D file    saves the present screen
-   A photo holds the text screen or the four planes of a 16 colour mode. */
+   A photo holds the text screen or the four planes of a 16 colour mode. Some programs
+   draw on a hidden page, so the photo is taken of the page that the monitor shows. */
 #include <stdio.h>
 #include <dos.h>
 #include <string.h>
@@ -36,7 +37,7 @@ static void photo(char *name)
        near address of a local variable would point somewhere else. */
     static int h;
     static unsigned n;
-    unsigned size, p;
+    unsigned size, p, start;
     unsigned char mode = peekb(0x40, 0x49), gc4, gc5;
     if (_dos_creat(name, 0, &h)) return;
     head[0] = 'D'; head[1] = 'I'; head[2] = mode;
@@ -51,11 +52,13 @@ static void photo(char *name)
         _ES = FP_SEG((void far *)pal); _DX = FP_OFF(pal) + 17; _CX = 256; _BX = 0; _AX = 0x1017; geninterrupt(0x10);
         _dos_write(h, (void far *)pal, 17 + 768, &n);
         size = head[3] * (mode == 0x12 ? 480 : mode == 0x10 ? 350 : 200);
+        outportb(0x3D4, 0x0C); start = inportb(0x3D5) << 8;
+        outportb(0x3D4, 0x0D); start |= inportb(0x3D5);
         outportb(0x3CE, 4); gc4 = inportb(0x3CF);
         outportb(0x3CE, 5); gc5 = inportb(0x3CF); outportb(0x3CF, gc5 & 0xF7);
         for (p = 0; p < 4; p++) {
             outportb(0x3CE, 4); outportb(0x3CF, p);
-            _dos_write(h, MK_FP(0xA000, 0), size, &n);
+            _dos_write(h, MK_FP(0xA000, start), size, &n);
         }
         outportb(0x3CE, 4); outportb(0x3CF, gc4);
         outportb(0x3CE, 5); outportb(0x3CF, gc5);
