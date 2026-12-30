@@ -26,6 +26,10 @@
 | [Interview problem](Interview/README.MD) | 1 |
 | [Small project](Project/README.MD) | 1 |
 
+## All programs as a PDF
+
+[c-programs-with-output.pdf](c-programs-with-output.pdf) is a free book with all 129 examples of the website and their real output: 214 pages, ready to print, with a table of contents. [About the book](https://developerinsider.co/c-programs-pdf/)
+
 ## Run a program
 
 - **In Turbo C++:** click **Open in Turbo C++** in the list of a topic. This needs the free [Turbo C++ app](https://developerinsider.co/turbocpp/) for Windows, macOS, Linux or Android. Press **Ctrl+F9** to run the program.
