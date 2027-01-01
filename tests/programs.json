@@ -1237,5 +1237,239 @@
       {"type": ["((((((((((A+B+C)))))"], "expect": "closing bracket is missing"},
       {"type": ["A+B+C+D+E+F+G+H+I+J+K"], "expect": "at most 20 characters"}
     ]
+  },
+  "If-else-switch/QUADRAT.C": {
+    "show": [
+      {"type": ["1 -5 6"]},
+      {"type": ["1 2 5"]}
+    ],
+    "check": [
+      {"type": ["1 -4 4"], "expect": "x1 = x2 = 2.00"},
+      {"type": ["3 0 0"], "expect": "x1 = x2 = 0.00"},
+      {"type": ["1 0 1"], "expect": "x1 = 0.00 + 1.00i"},
+      {"type": ["-1 1 -1"], "expect": "x1 = 0.50 + 0.87i"},
+      {"type": ["1 0 -4"], "expect": "x1 = 2.00\nx2 = -2.00"},
+      {"type": ["-1 0 4"], "expect": "x1 = -2.00\nx2 = 2.00"},
+      {"type": ["0 2 1"], "expect": "it is not quadratic"}
+    ]
+  },
+  "If-else-switch/ELECBILL.C": {
+    "show": [
+      {"type": ["Asha Verma", "180"]},
+      {"type": ["Ravi", "450"]}
+    ],
+    "check": [
+      {"type": ["Asha", "0"], "expect": "To pay       :    100.00"},
+      {"type": ["Asha", "200"], "expect": "Energy charge:    160.00"},
+      {"type": ["Asha", "201"], "expect": "Energy charge:    160.90"},
+      {"type": ["Asha", "300"], "expect": "Energy charge:    250.00"},
+      {"type": ["Asha", "350"], "expect": "Surcharge    :      0.00\nTo pay       :    400.00"},
+      {"type": ["Asha", "451"], "expect": "To pay       :    576.15"},
+      {"type": ["Asha", "351"], "expect": "To pay       :    461.15"},
+      {"type": ["Asha", "-1"], "expect": "cannot be negative"}
+    ]
+  },
+  "If-else-switch/CHARKIND.C": {
+    "show": [
+      {"type": ["T"]},
+      {"type": ["7"]},
+      {"type": ["#"]}
+    ],
+    "check": [
+      {"type": ["A"], "expect": "A is a capital letter"},
+      {"type": ["Z"], "expect": "Z is a capital letter"},
+      {"type": ["a"], "expect": "a is a small letter"},
+      {"type": ["z"], "expect": "z is a small letter"},
+      {"type": ["["], "expect": "[ is a special character"},
+      {"type": ["`"], "expect": "` is a special character"},
+      {"type": ["0"], "expect": "0 is a digit"},
+      {"type": ["9"], "expect": "9 is a digit"},
+      {"type": [":"], "expect": ": is a special"},
+      {"type": [" "], "expect": "That is a space"},
+      {"type": [""], "expect": "You only pressed Enter"}
+    ]
+  },
+  "If-else-switch/MONTHS.C": {
+    "show": [
+      {"type": ["4"]},
+      {"type": ["2"]}
+    ],
+    "check": [
+      {"type": ["1"], "expect": "January has 31"},
+      {"type": ["2"], "expect": "February has 28"},
+      {"type": ["3"], "expect": "March has 31"},
+      {"type": ["4"], "expect": "April has 30"},
+      {"type": ["5"], "expect": "May has 31"},
+      {"type": ["6"], "expect": "June has 30"},
+      {"type": ["7"], "expect": "July has 31"},
+      {"type": ["8"], "expect": "August has 31"},
+      {"type": ["9"], "expect": "September has 30"},
+      {"type": ["10"], "expect": "October has 31"},
+      {"type": ["11"], "expect": "November has 30"},
+      {"type": ["12"], "expect": "December has 31"},
+      {"type": ["13"], "expect": "There is no month 13"},
+      {"type": ["0"], "expect": "There is no month 0"},
+      {"type": ["-3"], "expect": "There is no month -3"}
+    ]
+  },
+  "Introduction/BITWISE.C": {
+    "show": [
+      {"type": ["12 10"]}
+    ],
+    "check": [
+      {"type": ["255 0"], "expect": "a << 1  = 510   111111110"},
+      {"type": ["0 255"], "expect": "~a      = 255   011111111"},
+      {"type": ["255 0"], "expect": "~a      =   0   000000000"},
+      {"type": ["256 1"], "expect": "Please enter 0 to 255"},
+      {"type": ["-1 1"], "expect": "Please enter 0 to 255"}
+    ]
+  },
+  "Introduction/MATHFUN.C": {
+    "show": [
+      {"type": ["7.5"]}
+    ],
+    "check": [
+      {"type": ["4"], "expect": "= 2.0000\nPower         pow(x, 3)   = 64.0000"},
+      {"type": ["4"], "expect": "fmod(x, 2)  = 0.0000"},
+      {"type": ["1"], "expect": "log(x)      = 0.0000\nLog base 10   log10(x)    = 0.0000"},
+      {"type": ["100"], "expect": "log10(x)    = 2.0000"},
+      {"type": ["0"], "expect": "must be greater than 0"},
+      {"type": ["-2"], "expect": "must be greater than 0"}
+    ]
+  },
+  "Loops/SERIES.C": {
+    "show": [
+      {"type": ["10"]}
+    ],
+    "check": [
+      {"type": ["1"], "expect": "= 1\n1 + 1/2 + 1/3 + ...      = 1.000000\n1/1! + 1/2! + 1/3! + ... = 1.000000"},
+      {"type": ["1000"], "expect": "= 333833500\n1 + 1/2 + 1/3 + ...      = 7.485471\n1/1! + 1/2! + 1/3! + ... = 1.718282"},
+      {"type": ["0"], "expect": "Please enter 1 to 1000"},
+      {"type": ["1001"], "expect": "Please enter 1 to 1000"}
+    ]
+  },
+  "Loops/NUMPAT.C": {
+    "show": [
+      {"type": ["1", "4"]},
+      {"type": ["2", "4"]},
+      {"type": ["3", "4"]},
+      {"type": ["4", "4"]}
+    ],
+    "check": [
+      {"type": ["4", "9"], "expect": "12345678987654321"},
+      {"type": ["1", "1"], "expect": ": 1\n1"},
+      {"type": ["4", "1"], "expect": ": 1\n1"},
+      {"type": ["2", "9"], "expect": "999999999"},
+      {"type": ["5", "3"], "expect": "does not fit"},
+      {"type": ["1", "10"], "expect": "does not fit"},
+      {"type": ["1", "0"], "expect": "does not fit"}
+    ]
+  },
+  "Loops/ALPHAPAT.C": {
+    "show": [
+      {"type": ["1", "4"]},
+      {"type": ["2", "4"]},
+      {"type": ["3", "4"]},
+      {"type": ["4", "4"]}
+    ],
+    "check": [
+      {"type": ["4", "20"], "expect": "ABCDEFGHIJKLMNOPQRSTSRQPONMLKJIHGFEDCBA"},
+      {"type": ["3", "20"], "expect": "ABCDEFGHIJKLMNOPQRST\nABCDEFGHIJKLMNOPQRS\n"},
+      {"type": ["2", "1"], "expect": ": 1\nA"},
+      {"type": ["0", "3"], "expect": "does not fit"},
+      {"type": ["1", "21"], "expect": "does not fit"}
+    ]
+  },
+  "Array/MATADD.C": {
+    "show": [
+      {"type": ["3 3", "1 2 3", "4 5 6", "7 8 9", "9 8 7", "6 5 4", "3 2 1"]}
+    ],
+    "check": [
+      {"type": ["1 1", "1", "2"], "expect": "Sum:\n      3\nDifference:\n     -1"},
+      {"type": ["1 3", "1 2 3", "4 5 6"], "expect": "Sum:\n      5      7      9\nDifference:\n     -3     -3     -3"},
+      {"type": ["6 1"], "expect": "from 1 to 5"},
+      {"type": ["2 0"], "expect": "from 1 to 5"}
+    ]
+  },
+  "String/STRFUNC.C": {
+    "show": [
+      {"type": ["Turbo", "Basic"]}
+    ],
+    "check": [
+      {"type": ["same", "same"], "expect": "Both texts are equal"},
+      {"type": ["car", "card"], "expect": "car comes before card"},
+      {"type": ["card", "car"], "expect": "car comes before card"},
+      {"type": ["a", "b"], "expect": "Lengths    : 1 and 1\nJoined     : ab\nReversed   : a\na comes before b"},
+      {"type": ["adam", "Zoe"], "expect": "Zoe comes before adam"},
+      {"type": ["Good day", "to you"], "expect": "Joined     : Good dayto you"}
+    ]
+  },
+  "String/STRLIB.C": {
+    "show": [
+      {"type": ["Turbo C", "Plus"]}
+    ],
+    "check": [
+      {"type": ["abc", "abc"], "expect": "strcmp: both are equal"},
+      {"type": ["abc", "abd"], "expect": "strcmp: the first one comes first"},
+      {"type": ["a", "b"], "expect": "strcat: ab\n"},
+      {"type": ["321a", "bc"], "expect": "strupr: CBA123\nstrlwr: cba123"}
+    ]
+  },
+  "Stucture/COMPLEX.C": {
+    "show": [
+      {"type": ["3 4", "1 -2"]}
+    ],
+    "check": [
+      {"type": ["0 1", "0 1"], "expect": "a * b = -1.00 + 0.00i"},
+      {"type": ["2.5 1", "2.5 1"], "expect": "a - b = 0.00 + 0.00i"},
+      {"type": ["-1 -1", "-2 -2"], "expect": "a + b = -3.00 - 3.00i"}
+    ]
+  },
+  "Stucture/STUDENTS.C": {
+    "show": [
+      {"type": ["3", "1 Asha 91.5", "2 Ravi 64", "3 Meera 78.5"]}
+    ],
+    "check": [
+      {"type": ["1", "7 Anu 50"], "expect": "50.00  average"},
+      {"type": ["2", "1 A 50", "2 B 50"], "expect": "Average of the class: 50.00"},
+      {"type": ["10", "1 A 1", "2 B 2", "3 C 3", "4 D 4", "5 E 5", "6 F 6", "7 G 7", "8 H 8", "9 I 9", "10 J 10"], "expect": "Average of the class: 5.50"},
+      {"type": ["11"], "expect": "Please enter 1 to 10"},
+      {"type": ["0"], "expect": "Please enter 1 to 10"}
+    ]
+  },
+  "Pointer/ADDRESS.C": {
+    "show": [
+      {}
+    ]
+  },
+  "Pointer/STDDEV.C": {
+    "show": [
+      {"type": ["5", "2 4 4 5 10"]}
+    ],
+    "check": [
+      {"type": ["8", "2 4 4 4 5 5 7 9"], "expect": "Mean              : 5.000\nStandard deviation: 2.000"},
+      {"type": ["1", "7.5"], "expect": "Standard deviation: 0.000"},
+      {"type": ["2", "-1 -2"], "expect": "Mean              : -1.500\nStandard deviation: 0.500"},
+      {"type": ["0"], "expect": "Please enter 1 to 50"},
+      {"type": ["51"], "expect": "Please enter 1 to 50"}
+    ]
+  },
+  "FileHandling/MARKS.C": {
+    "show": [
+      {"type": ["3", "Asha 91", "Ravi 64", "Meera 78"]}
+    ],
+    "check": [
+      {"type": ["1", "Anu 50"], "expect": "Average: 50.00"},
+      {"type": ["0"], "expect": "In the file:"}
+    ]
+  },
+  "FileHandling/ODDEVEN.C": {
+    "show": [
+      {"type": ["12 7 9 24 31 50 0"]}
+    ],
+    "check": [
+      {"type": ["-1 -2 3 0"], "expect": "DATA : -1 -2 3\nODD  : -1 3\nEVEN : -2"},
+      {"type": ["0"], "expect": "DATA :\nODD  :\nEVEN :"}
+    ]
   }
 }
