@@ -7,26 +7,28 @@
   </a>
 </h1>
 
-206 small C programs for beginners. Each one is explained in simple words on [developerinsider.co](https://developerinsider.co/c-programming-language-example-by-topics/), and all of them were compiled and run in Turbo C++ 3.0.
+260 small C programs for beginners. Each one is explained in simple words on [developerinsider.co](https://developerinsider.co/c-programming-language-example-by-topics/), and all of them were compiled and run in Turbo C++ 3.0.
 
 | Topic | Programs |
 |---|---|
 | [First programs](Introduction/README.MD) | 12 |
 | [Decisions with if and switch](If-else-switch/README.MD) | 17 |
-| [Loops](Loops/README.MD) | 24 |
+| [Loops](Loops/README.MD) | 25 |
 | [Functions and recursion](Functions/README.MD) | 6 |
-| [Arrays](Array/README.MD) | 22 |
+| [Arrays](Array/README.MD) | 29 |
 | [Strings](String/README.MD) | 14 |
 | [Pointers](Pointer/README.MD) | 7 |
 | [Structures and unions](Stucture/README.MD) | 10 |
 | [Files](FileHandling/README.MD) | 5 |
-| [Operating systems](OperatingSystem/README.MD) | 14 |
-| [Algorithms](Algorithms/README.MD) | 11 |
-| [Numerical methods](Numerical/README.MD) | 9 |
-| [Data structures](DataStructures/README.MD) | 15 |
-| [Graphics](Graphics/README.MD) | 31 |
+| [Operating systems](OperatingSystem/README.MD) | 17 |
+| [Algorithms](Algorithms/README.MD) | 19 |
+| [Numerical methods](Numerical/README.MD) | 14 |
+| [Data structures](DataStructures/README.MD) | 17 |
+| [Networks and security](Networks/README.MD) | 12 |
+| [Compilers](Compiler/README.MD) | 4 |
+| [Graphics](Graphics/README.MD) | 39 |
 | [Command line arguments](CommandLineArgs/README.MD) | 1 |
-| [More programs](Others/README.MD) | 6 |
+| [More programs](Others/README.MD) | 10 |
 | [Interview problem](Interview/README.MD) | 1 |
 | [Small project](Project/README.MD) | 1 |
 

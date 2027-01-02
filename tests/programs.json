@@ -2028,5 +2028,489 @@
       {"type": ["0", "20"], "expect": "Contiguous: blocks 0 to 19\n"},
       {"type": ["0", "21"], "expect": "Linked:     not enough free blocks"}
     ]
+  },
+  "Algorithms/TSP.C": {
+    "show": [
+      {"type": ["4", "0 10 15 20", "10 0 35 25", "15 35 0 30", "20 25 30 0"]}
+    ],
+    "check": [
+      {"type": ["2", "0 4", "6 0"], "expect": "Length: 10"},
+      {"type": ["10"], "expect": "Please enter 2 to 9"}
+    ]
+  },
+  "Algorithms/HUFFMAN.C": {
+    "show": [
+      {"type": ["mississippi"]}
+    ],
+    "check": [
+      {"type": ["aaa"], "expect": "3 bits, and 24 bits before"},
+      {"type": ["ab"], "expect": "2 bits, and 16 bits before"}
+    ]
+  },
+  "Algorithms/BELLMAN.C": {
+    "show": [
+      {"type": ["5 8 1", "1 2 6", "1 3 7", "2 4 5", "3 4 -3", "2 5 -4", "4 2 -2", "5 4 7", "3 5 9"]}
+    ],
+    "check": [
+      {"type": ["3 3 1", "1 2 1", "2 3 -2", "3 1 -1"], "expect": "There is a circle that gets cheaper forever."},
+      {"type": ["2 1 1", "2 1 3"], "expect": " 2    no way"},
+      {"type": ["21 1 1"], "expect": "Up to 20 points"}
+    ]
+  },
+  "Algorithms/COLORING.C": {
+    "show": [
+      {"type": ["5", "0 1 1 0 1", "1 0 1 1 0", "1 1 0 1 1", "0 1 1 0 1", "1 0 1 1 0"]}
+    ],
+    "check": [
+      {"type": ["2", "0 0", "0 0"], "expect": "1 color: possible"},
+      {"type": ["4", "0 1 1 1", "1 0 1 1", "1 1 0 1", "1 1 1 0"], "expect": "4 colors: possible"},
+      {"type": ["11"], "expect": "Please enter 1 to 10"}
+    ]
+  },
+  "Algorithms/KMP.C": {
+    "show": [
+      {"type": ["ababcababdababd", "ababd"]}
+    ],
+    "check": [
+      {"type": ["aaaa", "aa"], "expect": "Found at place 1\nFound at place 2\nFound at place 3\n3 times"},
+      {"type": ["abc", "x"], "expect": "0 times"}
+    ]
+  },
+  "Algorithms/LCS.C": {
+    "show": [
+      {"type": ["AGGTAB", "GXTXAYB"]}
+    ],
+    "check": [
+      {"type": ["abc", "xyz"], "expect": "Common:  (0 letters)"},
+      {"type": ["abc", "abc"], "expect": "Common: abc (3 letters)"}
+    ]
+  },
+  "Algorithms/MATCHAIN.C": {
+    "show": [
+      {"type": ["4", "10 30 5 60 10"]}
+    ],
+    "check": [
+      {"type": ["6", "30 35 15 5 10 20 25"], "expect": "Multiplications: 15125\n"},
+      {"type": ["2", "2 3 4"], "expect": "Best order: (M1 x M2)"},
+      {"type": ["1"], "expect": "Please enter 2 to 10"}
+    ]
+  },
+  "Algorithms/STRASSEN.C": {
+    "show": [
+      {"type": ["1 2", "3 4", "5 6", "7 8"]}
+    ],
+    "check": [
+      {"type": ["1 0", "0 1", "1 0", "0 1"], "expect": "Product:\n     1      0\n     0      1"}
+    ]
+  },
+  "Array/RADIX.C": {
+    "show": [
+      {"type": ["7", "170 45 75 90 802 24 2"]}
+    ],
+    "check": [
+      {"type": ["2", "9999 9"], "expect": "By digit 1000: 9 9999"},
+      {"type": ["1", "-1"], "expect": "Only numbers from 0 to 9999"},
+      {"type": ["16"], "expect": "Please enter 1 to 15"}
+    ]
+  },
+  "Array/COUNTING.C": {
+    "show": [
+      {"type": ["8", "4 2 2 8 3 3 1 2"]}
+    ],
+    "check": [
+      {"type": ["2", "20 0"], "expect": "Sorted: 0 20"},
+      {"type": ["1", "21"], "expect": "Only numbers from 0 to 20"}
+    ]
+  },
+  "Array/SHELL.C": {
+    "show": [
+      {"type": ["8", "23 12 1 8 34 54 2 3"]}
+    ],
+    "check": [
+      {"type": ["3", "3 2 1"], "expect": "Gap 1: 1 2 3"},
+      {"type": ["0"], "expect": "Please enter 1 to 15"}
+    ]
+  },
+  "Array/SIEVE.C": {
+    "show": [
+      {"type": ["100"]}
+    ],
+    "check": [
+      {"type": ["1000"], "expect": "168 primes"},
+      {"type": ["2"], "expect": "1 primes"},
+      {"type": ["1"], "expect": "Please enter 2 to 1000"}
+    ]
+  },
+  "Graphics/LIFE.C": {
+    "show": [
+      {"steps": ["@wait 60", "@photo", "@esc"]}
+    ]
+  },
+  "Graphics/TICTAC.C": {
+    "show": [
+      {"steps": ["@wait 20", "5", "@wait 30", "@photo", "@esc"]}
+    ]
+  },
+  "Graphics/SUDOKU.C": {
+    "show": [
+      {"steps": ["@wait 60", "@photo", "@key"]}
+    ]
+  },
+  "Graphics/HANGMAN.C": {
+    "show": [
+      {"steps": ["@wait 20", "@photo", "@esc"]}
+    ]
+  },
+  "Graphics/BLOCKS.C": {
+    "show": [
+      {"steps": ["@wait 40", "@photo", "@esc", "@key"]}
+    ]
+  },
+  "Graphics/PONG.C": {
+    "show": [
+      {"steps": ["@wait 40", "@photo", "@esc", "@key"]}
+    ]
+  },
+  "Graphics/BRICKS.C": {
+    "show": [
+      {"steps": ["@wait 40", "@photo", "@esc", "@key"]}
+    ]
+  },
+  "Graphics/CARRACE.C": {
+    "show": [
+      {"steps": ["@wait 40", "@photo", "@esc", "@key"]}
+    ]
+  },
+  "DataStructures/TRIE.C": {
+    "show": [
+      {"type": ["car card care cat dog .", "car", "ca", "x", "."]}
+    ],
+    "check": [
+      {"type": ["Go gO .", "g", "."], "expect": "Found: go (1 words)"}
+    ]
+  },
+  "DataStructures/DEQUE.C": {
+    "show": [
+      {"type": ["2", "20", "2", "30", "1", "10", "4", "3", "5"]}
+    ],
+    "check": [
+      {"type": ["3", "5"], "expect": "The deque is empty."},
+      {"type": ["1", "1", "1", "2", "1", "3", "1", "4", "1", "5", "1", "5"], "expect": "The deque is full."}
+    ]
+  },
+  "Array/SPARSE.C": {
+    "show": [
+      {"type": ["3 4", "0 0 7 0", "5 0 0 0", "0 0 0 8"]}
+    ],
+    "check": [
+      {"type": ["1 1", "0"], "expect": "0 numbers, and 1 in the matrix"},
+      {"type": ["11 1"], "expect": "Please enter 1 to 10"}
+    ]
+  },
+  "Numerical/EULER.C": {
+    "show": [
+      {"type": ["0 1", "0.5 0.1"]}
+    ],
+    "check": [
+      {"type": ["0 1", "0 0.1"], "expect": "This does not work"}
+    ]
+  },
+  "Numerical/SECANT.C": {
+    "show": [
+      {"type": ["2 3"]}
+    ],
+    "check": [
+      {"type": ["3 2"], "expect": "Root: 2.706528"},
+      {"type": ["1 1"], "expect": "The line is flat here."}
+    ]
+  },
+  "Numerical/REGULA.C": {
+    "show": [
+      {"type": ["2 3"]}
+    ],
+    "check": [
+      {"type": ["3 4"], "expect": "f must have different signs"},
+      {"type": ["3 2"], "expect": "Root: 2.70653"}
+    ]
+  },
+  "Numerical/LEASTSQ.C": {
+    "show": [
+      {"type": ["5", "1 2", "2 4.1", "3 5.9", "4 8.2", "5 9.8"]}
+    ],
+    "check": [
+      {"type": ["2", "0 1", "1 3"], "expect": "y = 1.000 + 2.000 * x"},
+      {"type": ["2", "1 1", "1 2"], "expect": "All points have the same x."},
+      {"type": ["1"], "expect": "Please enter 2 to 15"}
+    ]
+  },
+  "Numerical/LU.C": {
+    "show": [
+      {"type": ["3", "2 1 1 7", "4 3 3 19", "8 7 9 49"]}
+    ],
+    "check": [
+      {"type": ["2", "0 1 1", "1 0 1"], "expect": "A 0 on the diagonal."},
+      {"type": ["1", "2 5"], "expect": "x1 = 2.500"},
+      {"type": ["5"], "expect": "Please enter 1 to 4"}
+    ]
+  },
+  "OperatingSystem/SRTF.C": {
+    "show": [
+      {"type": ["4", "0 8", "1 4", "2 9", "3 5"]}
+    ],
+    "check": [
+      {"type": ["4", "0 7", "2 4", "4 1", "5 4"], "expect": "Average waiting time: 3.00"},
+      {"type": ["1", "2 2"], "expect": "0: nobody  2: P1  4: end"},
+      {"type": ["0"], "expect": "Please enter 1 to 10"}
+    ]
+  },
+  "OperatingSystem/DISKSSTF.C": {
+    "show": [
+      {"type": ["8", "98 183 37 122 14 124 65 67", "53"]}
+    ],
+    "check": [
+      {"type": ["1", "5", "5"], "expect": "Total head movement: 0 cylinders"},
+      {"type": ["16"], "expect": "Please enter 1 to 15"}
+    ]
+  },
+  "OperatingSystem/DISKLOOK.C": {
+    "show": [
+      {"type": ["8", "98 183 37 122 14 124 65 67", "53"]}
+    ],
+    "check": [
+      {"type": ["2", "60 55", "50"], "expect": "Total head movement: 10 cylinders"},
+      {"type": ["0"], "expect": "Please enter 1 to 15"}
+    ]
+  },
+  "Compiler/LEXER.C": {
+    "show": [
+      {"type": ["if (count <= 10) total = total + 2.5;"]}
+    ],
+    "check": [
+      {"type": ["puts(\"a b\");"], "expect": "text         \"a b\""},
+      {"type": ["a @ b"], "expect": "unknown      @"},
+      {"type": ["integer"], "expect": "identifier   integer"}
+    ]
+  },
+  "Compiler/FIRSTFOL.C": {
+    "show": [
+      {"type": ["8", "E=TR", "R=+TR", "R=#", "T=FY", "Y=*FY", "Y=#", "F=(E)", "F=i"]}
+    ],
+    "check": [
+      {"type": ["3", "S=AB", "A=a", "B=b"], "expect": "FOLLOW(A) = { b }"},
+      {"type": ["16"], "expect": "Please enter 1 to 15"},
+      {"type": ["1", "a=b"], "expect": "A rule begins with a capital letter"}
+    ]
+  },
+  "Compiler/RECDESC.C": {
+    "show": [
+      {"type": ["2 * (3 + 4) - 10 / 4"]},
+      {"type": ["2 * (3 + 4"]}
+    ],
+    "check": [
+      {"type": ["-2*3"], "expect": "Result: -6"},
+      {"type": ["1/0"], "expect": "division by 0"},
+      {"type": ["1+"], "expect": "Error at place 3: a number is missing"},
+      {"type": ["1 x"], "expect": "Error at place 3: this sign does not fit here"}
+    ]
+  },
+  "Compiler/DFA.C": {
+    "show": [
+      {"type": ["3", "0 1", "2 0", "1 2", "1 0", "110", "101", "."]}
+    ],
+    "check": [
+      {"type": ["1", "1 0"], "expect": "There is no such state."},
+      {"type": ["1", "0 0", "1 0", "1a", "."], "expect": "Only 0 and 1, please."}
+    ]
+  },
+  "Loops/COLLATZ.C": {
+    "show": [
+      {"type": ["27"]}
+    ],
+    "check": [
+      {"type": ["1"], "expect": "Steps: 0"},
+      {"type": ["0"], "expect": "Please enter 1 to 10000"},
+      {"type": ["7"], "expect": "Steps: 16"}
+    ]
+  },
+  "Others/ROMAN.C": {
+    "show": [
+      {"type": ["1994"]},
+      {"type": ["mmxxvii"]}
+    ],
+    "check": [
+      {"type": ["3999"], "expect": "3999 = MMMCMXCIX"},
+      {"type": ["IIII"], "expect": "IIII is not a Roman numeral."},
+      {"type": ["4000"], "expect": "Please enter 1 to 3999"},
+      {"type": ["abc"], "expect": "ABC is not a Roman numeral."},
+      {"type": ["iv"], "expect": "IV = 4"}
+    ]
+  },
+  "Others/NUMWORDS.C": {
+    "show": [
+      {"type": ["12345678"]}
+    ],
+    "check": [
+      {"type": ["0"], "expect": "zero"},
+      {"type": ["100000"], "expect": "one lakh\n\nInternational:\n one hundred thousand"},
+      {"type": ["999999999"], "expect": "Indian:\n ninety-nine crore ninety-nine lakh ninety-nine thousand nine hundred"},
+      {"type": ["17"], "expect": "seventeen"},
+      {"type": ["-1"], "expect": "Please enter 0 to 999999999"}
+    ]
+  },
+  "Others/CALENDAR.C": {
+    "show": [
+      {"type": ["2 2028"]}
+    ],
+    "check": [
+      {"type": ["1 2027"], "expect": "January 2027\n Mo Tu We Th Fr Sa Su\n              1  2  3"},
+      {"type": ["13 2027"], "expect": "Month 1 to 12"}
+    ]
+  },
+  "Others/JOSEPHUS.C": {
+    "show": [
+      {"type": ["7", "3"]}
+    ],
+    "check": [
+      {"type": ["41", "3"], "expect": "The last one: 31\nCalculated:   31"},
+      {"type": ["1", "5"], "expect": "The last one: 1\nCalculated:   1"},
+      {"type": ["51", "2"], "expect": "This does not work"}
+    ]
+  },
+  "Array/MAGICSQ.C": {
+    "show": [
+      {"type": ["5"]}
+    ],
+    "check": [
+      {"type": ["3"], "expect": "Each row, column and diagonal: 15"},
+      {"type": ["4"], "expect": "An odd number from 3"}
+    ]
+  },
+  "Array/SPIRAL.C": {
+    "show": [
+      {"type": ["3 4", "1 2 3 4", "5 6 7 8", "9 10 11 12"]}
+    ],
+    "check": [
+      {"type": ["1 3", "1 2 3"], "expect": "Spiral: 1 2 3"},
+      {"type": ["3 1", "1", "2", "3"], "expect": "Spiral: 1 2 3"},
+      {"type": ["0 1"], "expect": "Please enter 1 to 10"}
+    ]
+  },
+  "Networks/RSA.C": {
+    "show": [
+      {"type": ["61 53", "17", "Hello"]}
+    ],
+    "check": [
+      {"type": ["61 53", "17", "A"], "expect": "Encrypted: 2790\nDecrypted: A"},
+      {"type": ["15 53"], "expect": "Two different primes"},
+      {"type": ["61 61"], "expect": "Two different primes"},
+      {"type": ["61 53", "4"], "expect": "no common factor"},
+      {"type": ["211 199", "13", "All is safe!"], "expect": "Decrypted: All is safe!"}
+    ]
+  },
+  "Networks/DIFFIE.C": {
+    "show": [
+      {"type": ["23 5", "6", "15"]}
+    ],
+    "check": [
+      {"type": ["2 1"], "expect": "p goes from 3"},
+      {"type": ["7 3", "3", "6"], "expect": "Asha calculates 1^3 mod 7 = 1"}
+    ]
+  },
+  "Networks/CAESAR.C": {
+    "show": [
+      {"type": ["Meet me at 8!", "3"]}
+    ],
+    "check": [
+      {"type": ["Xyz uvw", "5"], "expect": "Encrypted: Cde zab"},
+      {"type": ["abc", "26"], "expect": "Please enter 1 to 25"}
+    ]
+  },
+  "Networks/VIGENERE.C": {
+    "show": [
+      {"type": ["Attack at dawn", "LEMON"]}
+    ],
+    "check": [
+      {"type": ["abc", "a1"], "expect": "The key may have only letters."},
+      {"type": ["abc", "b"], "expect": "Encrypted: BCD"}
+    ]
+  },
+  "Networks/PLAYFAIR.C": {
+    "show": [
+      {"type": ["MONARCHY", "instruments"]}
+    ],
+    "check": [
+      {"type": ["A", "1"], "expect": "Encrypted:"},
+      {"type": ["PLAYFAIR EXAMPLE", "Hide the gold in the tree stump"], "expect": "Encrypted: BM OD ZB XD NA BE KU DM UI XM MO UV IF"}
+    ]
+  },
+  "Networks/RAILFENC.C": {
+    "show": [
+      {"type": ["WEAREDISCOVEREDFLEEATONCE", "3"]}
+    ],
+    "check": [
+      {"type": ["abc", "2"], "expect": "Encrypted: acb\nDecrypted: abc"},
+      {"type": ["abc", "1"], "expect": "Please enter 2 to 6"},
+      {"type": ["ab", "6"], "expect": "Decrypted: ab"}
+    ]
+  },
+  "Networks/CRC.C": {
+    "show": [
+      {"type": ["1101011011", "10011", "5"]}
+    ],
+    "check": [
+      {"type": ["1101011011", "10011", "0"], "expect": "Remainder: 0000, all right"},
+      {"type": ["102", "11"], "expect": "Only 0 and 1"},
+      {"type": ["101", "011"], "expect": "Only 0 and 1"},
+      {"type": ["1011", "11", "0"], "expect": "CRC: 1"}
+    ]
+  },
+  "Networks/HAMMING.C": {
+    "show": [
+      {"type": ["1011", "5"]}
+    ],
+    "check": [
+      {"type": ["1011", "0"], "expect": "No error."},
+      {"type": ["0000", "1"], "expect": "Bit 1 was wrong. Repaired: 0000000"},
+      {"type": ["1111", "7"], "expect": "Bit 7 was wrong. Repaired: 1111111"},
+      {"type": ["10a1"], "expect": "Please enter 0 and 1 only."}
+    ]
+  },
+  "Networks/CHECKSUM.C": {
+    "show": [
+      {"type": ["9", "4500 0073 0000 4000 4011 C0A8 0001 C0A8 00C7"]}
+    ],
+    "check": [
+      {"type": ["1", "FFFF"], "expect": "Checksum: 0000"},
+      {"type": ["1", "1"], "expect": "Checksum: FFFE"},
+      {"type": ["21"], "expect": "Please enter 1 to 20"}
+    ]
+  },
+  "Networks/BITSTUFF.C": {
+    "show": [
+      {"type": ["0111111011111011"]}
+    ],
+    "check": [
+      {"type": ["1111111111"], "expect": "Stuffed:  111110111110\n"},
+      {"type": ["1111111111"], "expect": "Received: 1111111111"},
+      {"type": ["012"], "expect": "Please enter 0 and 1 only."}
+    ]
+  },
+  "Networks/LEAKY.C": {
+    "show": [
+      {"type": ["8", "3", "5", "4 8 0 6 2"]}
+    ],
+    "check": [
+      {"type": ["5", "2", "1", "12"], "expect": "Lost together: 7"},
+      {"type": ["0", "1", "1"], "expect": "This does not work"}
+    ]
+  },
+  "Networks/DISTVEC.C": {
+    "show": [
+      {"type": ["4", "0 1 5 0", "1 0 2 7", "5 2 0 1", "0 7 1 0"]}
+    ],
+    "check": [
+      {"type": ["2", "0 0", "0 0"], "expect": "   A       -    none"},
+      {"type": ["9"], "expect": "Please enter 2 to 8"}
+    ]
   }
 }
